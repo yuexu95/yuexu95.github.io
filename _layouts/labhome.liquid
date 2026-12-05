@@ -61,6 +61,57 @@
         lnp.removeAttribute('role');
         lnp.querySelector('defs').remove();
         svg.after(lnp);
+        // The labels sit outside the crop, so a tap on a part shows its name in a small tag at the tap point.
+        var keys = { 'c-peg': 'peg', 'c-peghead': 'peg', 'c-help': 'help', 'c-gene-hit': 'gene', 'c-gene': 'gene', 'c-chol': 'chol', 'c-ion': 'ion' };
+        var tip = document.createElement('div');
+        tip.className = 'lnp-tip';
+        tip.setAttribute('role', 'status');
+        fig.style.position = 'relative';
+        fig.appendChild(tip);
+        function keyAt(target) {
+          for (var n = target; n && n !== lnp; n = n.parentNode) {
+            for (var c in keys) if (n.classList && n.classList.contains(c)) return keys[c];
+          }
+          return null;
+        }
+        lnp.addEventListener('click', function (e) {
+          // the lipid heads are small on a phone, so also look a few pixels around the tap
+          var key = keyAt(e.target);
+          var probes = [
+            [0, -8],
+            [8, 0],
+            [0, 8],
+            [-8, 0],
+            [6, -6],
+            [6, 6],
+            [-6, 6],
+            [-6, -6],
+            [0, -14],
+            [14, 0],
+            [0, 14],
+            [-14, 0],
+          ];
+          for (var i = 0; !key && i < probes.length; i++) {
+            var hit = document.elementFromPoint(e.clientX + probes[i][0], e.clientY + probes[i][1]);
+            if (hit && lnp.contains(hit)) key = keyAt(hit);
+          }
+          var label = key && lnp.querySelector('.callout-' + key + ' text');
+          if (!label) {
+            tip.classList.remove('on');
+            return;
+          }
+          var r = fig.getBoundingClientRect();
+          tip.textContent = label.textContent;
+          tip.classList.remove('on');
+          var half = tip.offsetWidth / 2 + 6;
+          tip.style.left = Math.min(Math.max(e.clientX - r.left, half), r.width - half) + 'px';
+          tip.style.top = e.clientY - r.top + 'px';
+          void tip.offsetWidth;
+          tip.classList.add('on');
+        });
+        document.addEventListener('click', function (e) {
+          if (!lnp.contains(e.target)) tip.classList.remove('on');
+        });
       })();
     </script>
     <script>

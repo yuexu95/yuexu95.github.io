@@ -146,6 +146,9 @@ body{margin:0;background-color:#15171A;background-image:radial-gradient(circle,#
   .plate-fig svg.fig-plate,.plate-fig svg.fig-lnp{overflow:hidden!important;max-height:none!important}
   .plate-fig svg.fig-lnp{width:86%;margin:-4px auto 0}
   .plate-fig figcaption{font-size:12px!important}
+  .fig-lnp .callout{display:none}
+  .lnp-tip{position:absolute;z-index:3;padding:4px 12px;border-radius:999px;background:#F2CF4E;color:#15171A;font-size:14px;font-weight:600;line-height:1.4;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,calc(-100% - 4px)) scale(.9);transition:opacity .15s,transform .15s}
+  .lnp-tip.on{opacity:1;transform:translate(-50%,calc(-100% - 14px)) scale(1);transition:opacity .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
   #people .person{gap:16px}
   #people .person img{width:72px!important;height:72px!important}
   #people .g{gap:20px!important}
