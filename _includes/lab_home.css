@@ -90,19 +90,11 @@ a:focus-visible{outline:2px solid #3D9BE9;outline-offset:3px;border-radius:4px}
 .covers a:nth-child(2n){transform:rotate(3deg)}
 .covers a:nth-child(1){animation-delay:0.72s}.covers a:nth-child(2){animation-delay:0.80s}.covers a:nth-child(3){animation-delay:0.88s}.covers a:nth-child(4){animation-delay:0.96s}.covers a:nth-child(5){animation-delay:1.04s}.covers a:nth-child(6){animation-delay:1.12s}.covers a:nth-child(7){animation-delay:1.20s}.covers a:nth-child(8){animation-delay:1.28s}
 @keyframes deal{from{opacity:0;transform:translateX(-34px) rotate(-14deg)}}
-.covers:hover a,.covers:focus-within a{margin-left:-10px}
-.covers:hover a:first-child,.covers:focus-within a:first-child{margin-left:0}
-.covers:hover img,.covers:focus-within img{box-shadow:0 14px 30px -10px rgba(0,0,0,.75)}
-.covers:hover a:nth-child(1),.covers:focus-within a:nth-child(1){transform:rotateY(18deg) translateY(-3px)}
-.covers:hover a:nth-child(2),.covers:focus-within a:nth-child(2){transform:rotateY(13deg) translateY(-6px)}
-.covers:hover a:nth-child(3),.covers:focus-within a:nth-child(3){transform:rotateY(8deg) translateY(-9px)}
-.covers:hover a:nth-child(4),.covers:focus-within a:nth-child(4){transform:rotateY(3deg) translateY(-11px)}
-.covers:hover a:nth-child(5),.covers:focus-within a:nth-child(5){transform:rotateY(-3deg) translateY(-11px)}
-.covers:hover a:nth-child(6),.covers:focus-within a:nth-child(6){transform:rotateY(-8deg) translateY(-9px)}
-.covers:hover a:nth-child(7),.covers:focus-within a:nth-child(7){transform:rotateY(-13deg) translateY(-6px)}
-.covers:hover a:nth-child(8),.covers:focus-within a:nth-child(8){transform:rotateY(-18deg) translateY(-3px)}
 /* the cover under the pointer comes forward: it opens that paper */
-.covers a:hover img,.covers a:focus-visible img{transform:translateY(-8px) scale(1.06);box-shadow:0 0 0 2px #F2CF4E,0 18px 34px -10px rgba(0,0,0,.8)}
+/* hovering a cover pulls that one book up out of the stack; the rest of the stack stays put */
+@media (hover:hover){.covers a:hover{transform:rotate(0deg) translateY(-26px);z-index:6}.covers a:hover::after{content:"";position:absolute;left:0;right:0;top:100%;height:30px}.covers a:hover img{transform:scale(1.08);box-shadow:0 0 0 2px #F2CF4E,0 22px 36px -10px rgba(0,0,0,.85)}}
+.covers a:focus-visible{transform:rotate(0deg) translateY(-26px);z-index:6}
+.covers a:focus-visible img{transform:scale(1.08);box-shadow:0 0 0 2px #F2CF4E,0 22px 36px -10px rgba(0,0,0,.85)}
 .covers a:focus-visible{outline:none}
 /* First click picks a cover (it grows and lifts above the stack); a second click on it opens the article. */
 .covers a{position:relative}
