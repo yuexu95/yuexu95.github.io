@@ -139,9 +139,13 @@ body{margin:0;background-color:#15171A;background-image:radial-gradient(circle,#
 .callout path{fill:none;stroke:#EDEFF2;stroke-width:1.4;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .2s ease-in}
 .callout circle{fill:#EDEFF2;stroke:none;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:opacity .15s,transform .15s}
 .callout text{fill:#EDEFF2;font-size:20px;font-weight:600;letter-spacing:.01em;opacity:0;transform:translateX(-10px);transition:opacity .15s,transform .15s;paint-order:stroke;stroke:#1E2127;stroke-width:4px}
-.lnp-zone:hover .callout path,.plate-fig:focus-within .callout path{stroke-dashoffset:0;transition:stroke-dashoffset .4s cubic-bezier(.2,.7,.3,1) calc(var(--i) * 260ms + 150ms)}
-.lnp-zone:hover .callout circle,.plate-fig:focus-within .callout circle{opacity:1;transform:scale(1);transition:opacity .25s calc(var(--i) * 260ms + 150ms),transform .35s cubic-bezier(.2,.7,.3,1) calc(var(--i) * 260ms + 150ms)}
-.lnp-zone:hover .callout text,.plate-fig:focus-within .callout text{opacity:1;transform:translateX(0);transition:opacity .3s calc(var(--i) * 260ms + 450ms),transform .4s cubic-bezier(.2,.7,.3,1) calc(var(--i) * 260ms + 450ms)}
+.c-ion circle,.c-help circle,.c-peghead circle{stroke:transparent;stroke-width:7}
+.c-peg path{pointer-events:stroke}
+.c-ion circle,.c-help circle,.c-peghead circle,.c-chol polygon{transform-box:fill-box;transform-origin:center;transition:transform .2s cubic-bezier(.2,.7,.3,1)}
+.c-ion circle:hover,.c-help circle:hover,.c-peghead circle:hover,.c-chol polygon:hover{transform:scale(1.45)}
+.lnp-zone:has(.c-peg:hover,.c-peghead:hover) .callout-peg path,.lnp-zone:has(.c-help:hover) .callout-help path,.lnp-zone:has(.c-gene-hit:hover,.c-gene:hover) .callout-gene path,.lnp-zone:has(.c-chol:hover) .callout-chol path,.lnp-zone:has(.c-ion:hover) .callout-ion path,.plate-fig:focus-within .callout path{stroke-dashoffset:0;transition:stroke-dashoffset .35s cubic-bezier(.2,.7,.3,1)}
+.lnp-zone:has(.c-peg:hover,.c-peghead:hover) .callout-peg circle,.lnp-zone:has(.c-help:hover) .callout-help circle,.lnp-zone:has(.c-gene-hit:hover,.c-gene:hover) .callout-gene circle,.lnp-zone:has(.c-chol:hover) .callout-chol circle,.lnp-zone:has(.c-ion:hover) .callout-ion circle,.plate-fig:focus-within .callout circle{opacity:1;transform:scale(1);transition:opacity .2s .2s,transform .3s cubic-bezier(.2,.7,.3,1) .2s}
+.lnp-zone:has(.c-peg:hover,.c-peghead:hover) .callout-peg text,.lnp-zone:has(.c-help:hover) .callout-help text,.lnp-zone:has(.c-gene-hit:hover,.c-gene:hover) .callout-gene text,.lnp-zone:has(.c-chol:hover) .callout-chol text,.lnp-zone:has(.c-ion:hover) .callout-ion text,.plate-fig:focus-within .callout text{opacity:1;transform:translateX(0);transition:opacity .25s .25s,transform .35s cubic-bezier(.2,.7,.3,1) .25s}
 .lnp-zone:hover .lnp-glow{opacity:1}
 
 /* ---- Funding and recognition: each line answers the pointer ---- */
@@ -152,6 +156,6 @@ body{margin:0;background-color:#15171A;background-image:radial-gradient(circle,#
 
 @media(prefers-reduced-motion:reduce){
   .lnp-halo{animation:none;opacity:0}
-  .callout path,.callout circle,.callout text,#recognition li,#recognition li>span{transition:none!important}
+  .callout path,.callout circle,.callout text,.c-ion circle,.c-help circle,.c-peghead circle,.c-chol polygon,#recognition li,#recognition li>span{transition:none!important}
 }
 {% endraw %}
