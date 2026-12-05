@@ -5,18 +5,18 @@
 @use "sass:color";
 
 :root {
-  // journal names and publication numbers; deeper blue so it reads on white
-  --global-accent-color: #1a7fff;
+  // links/accent text: #0b5cc7 meets WCAG AA (6.2:1 on white)
+  --global-accent-color: #0b5cc7;
   --global-bg-color: #{$white-color};
   --global-code-bg-color: #{$code-bg-color-light};
   --global-text-color: #{$grey-color-dark};
-  --global-text-color-light: #{$grey-color};
-  --global-theme-color: #{$cyan-color};
-  --global-hover-color: #{$cyan-color};
+  --global-text-color-light: #5f6368;
+  --global-theme-color: #0b5cc7;
+  --global-hover-color: #0b5cc7;
   --global-hover-text-color: #{$white-color};
   --global-footer-bg-color: #f8f9fa;
   --global-footer-text-color: #{$grey-color-dark};
-  --global-footer-link-color: #{$cyan-color};
+  --global-footer-link-color: #0b5cc7;
   --global-distill-app-color: #{$grey-color-dark};
   --global-divider-color: #e5e5e5;
   --global-card-bg-color: #{$white-color};
@@ -83,10 +83,10 @@ html[data-theme="dark"] {
   --global-bg-color: #{$grey-color-dark};
   --global-code-bg-color: #{$code-bg-color-dark};
   --global-text-color: #{$grey-color-light};
-  --global-text-color-light: #{$grey-color};
+  --global-text-color-light: #a0a0a0;
   --global-theme-color: #{$cyan-color};
   --global-hover-color: #{$cyan-color};
-  --global-hover-text-color: #{$white-color};
+  --global-hover-text-color: #{$grey-color-dark};
   --global-footer-bg-color: #{$grey-color-dark};
   --global-footer-text-color: #{$white-color};
   --global-footer-link-color: #{$grey-color-light};

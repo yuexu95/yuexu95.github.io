@@ -9,7 +9,10 @@
           <div class="news-item">
             <div class="news-date">
               {% if item.redirect %}
-                <a href="{{ item.redirect }}" target="_blank">{{ item.date | date: '%b %Y' }}</a>
+                <a href="{{ item.redirect }}" target="_blank">
+                  {{- item.date | date: '%b %Y' -}}
+                  <span class="sr-only"> (opens in new tab)</span></a
+                >
               {% elsif item.permalink %}
                 <a href="{{ item.url | relative_url }}">{{ item.date | date: '%b %Y' }}</a>
               {% else %}
@@ -45,7 +48,10 @@
             <tr>
               <th scope="row" class="news-date" style="width: fit-content; white-space: nowrap; padding-right: 1rem">
                 {% if item.redirect %}
-                  <a href="{{ item.redirect }}" target="_blank">{{ item.date | date: '%b %Y' }}</a>
+                  <a href="{{ item.redirect }}" target="_blank">
+                    {{- item.date | date: '%b %Y' -}}
+                    <span class="sr-only"> (opens in new tab)</span></a
+                  >
                 {% elsif item.inline == false or item.inline == null %}
                   <a href="{{ item.url | relative_url }}">{{ item.date | date: '%b %Y' }}</a>
                 {% else %}

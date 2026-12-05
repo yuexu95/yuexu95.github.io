@@ -27,9 +27,10 @@
       {% endif %}
       {% if entry.preview %}
         {% if entry.preview contains '://' %}
-          <img class="preview z-depth-1 rounded" src="{{ entry.preview }}">
+          <img class="preview z-depth-1 rounded" src="{{ entry.preview }}" alt="Preview image for: {{ entry.title | strip_html | escape }}">
         {% else %}
           {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
+          {% capture preview_alt %}Preview image for: {{ entry.title | strip_html | escape }}{% endcapture %}
           {%
             include figure.liquid
             loading="eager"
@@ -38,7 +39,7 @@
             class="preview z-depth-1 rounded"
             zoomable=true
             avoid_scaling=true
-            alt=entry.preview
+            alt=preview_alt
           %}
         {% endif %}
       {% endif %}

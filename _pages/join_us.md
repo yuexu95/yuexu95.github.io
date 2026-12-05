@@ -8,8 +8,8 @@ navbar_social: true
 ---
 
 <style>
-.post-title { display: none; }
-.post-header { display: none; }
+/* page title (h1) stays available to screen readers */
+.post-header { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .post > article { margin-top: 0 !important; padding-top: 0 !important; }
 
 .join-hero {
@@ -143,7 +143,7 @@ navbar_social: true
   margin-bottom: 0.5rem;
 }
 .contact-row i { color: #4da6ff; font-size: 1rem; }
-.contact-row a { color: #1a7fff; text-decoration: none; }
+.contact-row a { color: var(--global-accent-color); text-decoration: none; }
 .contact-row a:hover { text-decoration: underline; }
 
 .note-box {
@@ -164,14 +164,14 @@ navbar_social: true
 </div>
 
 <!-- OPEN POSITIONS -->
-<div class="sec-title">Open Positions</div>
+<h2 class="sec-title">Open Positions</h2>
 
 <div class="position-grid">
 
   <div class="position-card">
     <details class="position-details">
       <summary class="position-card-header">
-        <i class="ti ti-microscope"></i>
+        <i class="ti ti-microscope" aria-hidden="true"></i>
         <h3>Postdoctoral Scholars</h3>
       </summary>
       <div class="position-card-body">
@@ -192,7 +192,7 @@ navbar_social: true
   <div class="position-card">
     <details class="position-details">
       <summary class="position-card-header">
-        <i class="ti ti-school"></i>
+        <i class="ti ti-school" aria-hidden="true"></i>
         <h3>Graduate Students</h3>
       </summary>
       <div class="position-card-body">
@@ -211,7 +211,7 @@ navbar_social: true
   <div class="position-card">
     <details class="position-details">
       <summary class="position-card-header">
-        <i class="ti ti-user-star"></i>
+        <i class="ti ti-user-star" aria-hidden="true"></i>
         <h3>Undergraduate</h3>
       </summary>
       <div class="position-card-body">
@@ -230,16 +230,16 @@ navbar_social: true
 </div>
 
 <!-- CONTACT -->
-<div class="sec-title">Contact</div>
+<h2 class="sec-title">Contact</h2>
 
 <div class="contact-box">
   <p>Interested applicants are encouraged to reach out directly to Dr. Yue Xu. Please use the appropriate subject line noted above so your email is routed correctly.</p>
   <div class="contact-row">
-    <i class="ti ti-mail"></i>
+    <i class="ti ti-mail" aria-hidden="true"></i>
     <span>Email: <a href="mailto:yxu@cmh.edu">yxu@cmh.edu</a></span>
   </div>
   <div class="contact-row">
-    <i class="ti ti-map-pin"></i>
-    <span><a href="https://maps.google.com/?q=2401+Gillham+Rd,+Kansas+City,+MO+64108" target="_blank" rel="noopener">Children's Mercy Research Institute, 2401 Gillham Rd, Kansas City, MO 64108</a></span>
+    <i class="ti ti-map-pin" aria-hidden="true"></i>
+    <span><a href="https://maps.google.com/?q=2401+Gillham+Rd,+Kansas+City,+MO+64108" target="_blank" rel="noopener">Children's Mercy Research Institute, 2401 Gillham Rd, Kansas City, MO 64108<span class="sr-only"> (opens in new tab)</span></a></span>
   </div>
 </div>

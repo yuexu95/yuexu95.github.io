@@ -8,8 +8,8 @@ navbar_social: true
 ---
 
 <style>
-.post-title { display: none; }
-.post-header { display: none; }
+/* page title (h1) stays available to screen readers */
+.post-header { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .post > article { margin-top: 0 !important; padding-top: 0 !important; }
 
 .members-hero {
@@ -93,7 +93,7 @@ navbar_social: true
 .pi-role {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #4da6ff;
+  color: var(--global-accent-color);
   margin: 0;
   letter-spacing: 0.02em;
 }
@@ -142,7 +142,7 @@ navbar_social: true
 }
 .pi-link:hover {
   border-color: #4da6ff;
-  color: #1a7fff;
+  color: var(--global-accent-color);
   background: rgba(77,166,255,0.06);
 }
 .pi-link i { font-size: 0.85rem; color: #4da6ff; }
@@ -180,7 +180,7 @@ navbar_social: true
 .join-card p { font-size: 0.91rem; line-height: 1.75; margin: 0 0 1.2rem; }
 .join-card a.pi-link {
   border-color: #4da6ff;
-  color: #1a7fff;
+  color: var(--global-accent-color);
   font-weight: 600;
 }
 
@@ -192,7 +192,7 @@ navbar_social: true
 }
 </style>
 
-<div class="sec-title">People</div>
+<h2 class="sec-title">People</h2>
 
 <div class="people-grid">
   <div class="pi-card">
@@ -206,15 +206,15 @@ navbar_social: true
     </div>
     <div class="pi-info">
       <div class="pi-links">
-        <button type="button" class="pi-link pi-link-icon pi-prev-toggle" aria-expanded="false" aria-label="Previous positions" title="Previous positions"><i class="fa-solid fa-chevron-down"></i></button>
-        <a class="pi-link pi-link-icon" href="mailto:yxu@cmh.edu"><i class="fa-solid fa-envelope"></i></a>
-        <a class="pi-link pi-link-icon" href="https://scholar.google.com/citations?user=xJDpDu4AAAAJ&hl" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a>
-        <a class="pi-link pi-link-icon" href="https://orcid.org/0000-0001-7672-9170" target="_blank" rel="noopener"><i class="ai ai-orcid"></i></a>
-        <a class="pi-link pi-link-icon" href="https://github.com/yuexu95" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
-        <a class="pi-link pi-link-icon" href="https://www.linkedin.com/in/yuexu1995" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
-        <a class="pi-link pi-link-icon" href="https://x.com/Yuexulab" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a>
+        <button type="button" class="pi-link pi-link-icon pi-prev-toggle" aria-expanded="false" aria-controls="prev-1" aria-label="Previous positions of Yue Xu" title="Previous positions"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+        <a class="pi-link pi-link-icon" href="mailto:yxu@cmh.edu" aria-label="Email Yue Xu"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+        <a class="pi-link pi-link-icon" href="https://scholar.google.com/citations?user=xJDpDu4AAAAJ&hl" target="_blank" rel="noopener" aria-label="Yue Xu on Google Scholar (opens in new tab)"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
+        <a class="pi-link pi-link-icon" href="https://orcid.org/0000-0001-7672-9170" target="_blank" rel="noopener" aria-label="Yue Xu on ORCID (opens in new tab)"><i class="ai ai-orcid" aria-hidden="true"></i></a>
+        <a class="pi-link pi-link-icon" href="https://github.com/yuexu95" target="_blank" rel="noopener" aria-label="Yue Xu on GitHub (opens in new tab)"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+        <a class="pi-link pi-link-icon" href="https://www.linkedin.com/in/yuexu1995" target="_blank" rel="noopener" aria-label="Yue Xu on LinkedIn (opens in new tab)"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+        <a class="pi-link pi-link-icon" href="https://x.com/Yuexulab" target="_blank" rel="noopener" aria-label="Yue Xu on X (opens in new tab)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
       </div>
-      <ul class="pi-prev-list" hidden>
+      <ul class="pi-prev-list" id="prev-1" hidden>
         <li>Instructor, Baylor College of Medicine</li>
         <li>Postdoctoral Fellow, PRiME–UHN, University of Toronto</li>
         <li>Ph.D., China Pharmaceutical University</li>
@@ -233,15 +233,15 @@ navbar_social: true
     </div>
     <div class="pi-info">
       <div class="pi-links">
-        <button type="button" class="pi-link pi-link-icon pi-prev-toggle" aria-expanded="false" aria-label="Previous positions" title="Previous positions"><i class="fa-solid fa-chevron-down"></i></button>
-        <span class="pi-link pi-link-icon pi-link-disabled"><i class="fa-solid fa-envelope"></i></span>
-        <span class="pi-link pi-link-icon pi-link-disabled"><i class="ai ai-google-scholar"></i></span>
-        <a class="pi-link pi-link-icon" href="https://orcid.org/0000-0003-4250-2239" target="_blank" rel="noopener"><i class="ai ai-orcid"></i></a>
-        <span class="pi-link pi-link-icon pi-link-disabled"><i class="fa-brands fa-github"></i></span>
-        <a class="pi-link pi-link-icon" href="https://www.linkedin.com/in/qi-miao-175556259/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
-        <span class="pi-link pi-link-icon pi-link-disabled"><i class="fa-brands fa-x-twitter"></i></span>
+        <button type="button" class="pi-link pi-link-icon pi-prev-toggle" aria-expanded="false" aria-controls="prev-2" aria-label="Previous positions of Qi Miao" title="Previous positions"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+        <span class="pi-link pi-link-icon pi-link-disabled" aria-hidden="true"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+        <span class="pi-link pi-link-icon pi-link-disabled" aria-hidden="true"><i class="ai ai-google-scholar" aria-hidden="true"></i></span>
+        <a class="pi-link pi-link-icon" href="https://orcid.org/0000-0003-4250-2239" target="_blank" rel="noopener" aria-label="Qi Miao on ORCID (opens in new tab)"><i class="ai ai-orcid" aria-hidden="true"></i></a>
+        <span class="pi-link pi-link-icon pi-link-disabled" aria-hidden="true"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+        <a class="pi-link pi-link-icon" href="https://www.linkedin.com/in/qi-miao-175556259/" target="_blank" rel="noopener" aria-label="Qi Miao on LinkedIn (opens in new tab)"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+        <span class="pi-link pi-link-icon pi-link-disabled" aria-hidden="true"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></span>
       </div>
-      <ul class="pi-prev-list" hidden>
+      <ul class="pi-prev-list" id="prev-2" hidden>
         <li>Postdoc, Baylor College of Medicine</li>
         <li>Ph.D., China Pharmaceutical University</li>
       </ul>
@@ -259,15 +259,15 @@ navbar_social: true
     </div>
     <div class="pi-info">
       <div class="pi-links">
-        <button type="button" class="pi-link pi-link-icon pi-prev-toggle" aria-expanded="false" aria-label="Previous positions" title="Previous positions"><i class="fa-solid fa-chevron-down"></i></button>
-        <a class="pi-link pi-link-icon" href="mailto:andypan0214@gmail.com"><i class="fa-solid fa-envelope"></i></a>
-        <span class="pi-link pi-link-icon pi-link-disabled"><i class="ai ai-google-scholar"></i></span>
-        <span class="pi-link pi-link-icon pi-link-disabled"><i class="ai ai-orcid"></i></span>
-        <span class="pi-link pi-link-icon pi-link-disabled"><i class="fa-brands fa-github"></i></span>
-        <a class="pi-link pi-link-icon" href="https://www.linkedin.com/in/yukuanpan0214" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
-        <span class="pi-link pi-link-icon pi-link-disabled"><i class="fa-brands fa-x-twitter"></i></span>
+        <button type="button" class="pi-link pi-link-icon pi-prev-toggle" aria-expanded="false" aria-controls="prev-3" aria-label="Previous positions of Yu-Kuan Pan" title="Previous positions"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+        <a class="pi-link pi-link-icon" href="mailto:andypan0214@gmail.com" aria-label="Email Yu-Kuan Pan"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+        <span class="pi-link pi-link-icon pi-link-disabled" aria-hidden="true"><i class="ai ai-google-scholar" aria-hidden="true"></i></span>
+        <span class="pi-link pi-link-icon pi-link-disabled" aria-hidden="true"><i class="ai ai-orcid" aria-hidden="true"></i></span>
+        <span class="pi-link pi-link-icon pi-link-disabled" aria-hidden="true"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+        <a class="pi-link pi-link-icon" href="https://www.linkedin.com/in/yukuanpan0214" target="_blank" rel="noopener" aria-label="Yu-Kuan Pan on LinkedIn (opens in new tab)"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+        <span class="pi-link pi-link-icon pi-link-disabled" aria-hidden="true"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></span>
       </div>
-      <ul class="pi-prev-list" hidden>
+      <ul class="pi-prev-list" id="prev-3" hidden>
         <li>M.S., UTHealth Houston</li>
         <li>B.S., University of Maryland</li>
       </ul>
@@ -276,10 +276,10 @@ navbar_social: true
   </div>
 
   <div class="pi-card join-card">
-    <i class="ti ti-user-plus"></i>
+    <i class="ti ti-user-plus" aria-hidden="true"></i>
     <h3 class="pi-name">Join Us</h3>
     <p>We are actively recruiting! Interested in joining the Xu Lab?</p>
-    <a href="/join/" class="pi-link">See open positions →</a>
+    <a href="/join/" class="pi-link">See open positions <span aria-hidden="true">→</span></a>
   </div>
 </div>
 

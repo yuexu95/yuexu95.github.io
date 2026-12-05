@@ -8,8 +8,8 @@ navbar_social: true
 ---
 
 <style>
-.post-title { display: none; }
-.post-header { display: none; }
+/* page title (h1) stays available to screen readers */
+.post-header { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .post > article { margin-top: 0 !important; padding-top: 0 !important; }
 
 .resource-header {
@@ -97,7 +97,8 @@ navbar_social: true
 }
 .tool-tab:hover { background: rgba(77,166,255,0.15); }
 .tool-tab.active {
-  background: #4da6ff;
+  background: #0b5cc7;
+  border-color: #0b5cc7;
   color: #fff;
 }
 .tool-card[hidden] { display: none; }
@@ -117,20 +118,20 @@ navbar_social: true
   <p>Interactive tools developed by the Xu Lab to support lipid nanoparticle research and nucleic acid delivery.</p>
 </div>
 
-<div class="tool-tabs" role="tablist">
-  <button class="tool-tab active" role="tab" aria-selected="true" data-target="tool-formulation"><i class="ti ti-calculator"></i> LNP Formulation Calculator</button>
-  <button class="tool-tab" role="tab" aria-selected="false" data-target="tool-inventory"><i class="ti ti-package"></i> Lab Inventory</button>
-  <button class="tool-tab" role="tab" aria-selected="false" data-target="tool-dataviz"><i class="ti ti-chart-bar"></i> Data Visualization</button>
+<div class="tool-tabs" role="tablist" aria-label="Lab tools">
+  <button type="button" class="tool-tab active" role="tab" id="tab-tool-formulation" aria-selected="true" aria-controls="tool-formulation" tabindex="0" data-target="tool-formulation"><i class="ti ti-calculator" aria-hidden="true"></i> LNP Formulation Calculator</button>
+  <button type="button" class="tool-tab" role="tab" id="tab-tool-inventory" aria-selected="false" aria-controls="tool-inventory" tabindex="-1" data-target="tool-inventory"><i class="ti ti-package" aria-hidden="true"></i> Lab Inventory</button>
+  <button type="button" class="tool-tab" role="tab" id="tab-tool-dataviz" aria-selected="false" aria-controls="tool-dataviz" tabindex="-1" data-target="tool-dataviz"><i class="ti ti-chart-bar" aria-hidden="true"></i> Data Visualization</button>
 </div>
 
-<div class="tool-card" id="tool-formulation" role="tabpanel">
+<div class="tool-card" id="tool-formulation" role="tabpanel" aria-labelledby="tab-tool-formulation">
   <div class="tool-card-header">
-    <i class="ti ti-calculator"></i>
+    <i aria-hidden="true" class="ti ti-calculator"></i>
     <div>
       <h3>LNP Formulation Calculator</h3>
       <p>Calculate molar ratios, component masses, and formulation parameters for lipid nanoparticle preparation.</p>
     </div>
-    <a href="https://huggingface.co/spaces/YUEXU95/formulation" target="_blank" rel="noopener">Open in full ↗</a>
+    <a href="https://huggingface.co/spaces/YUEXU95/formulation" target="_blank" rel="noopener">Open in full <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
   </div>
   <iframe
     class="tool-embed"
@@ -140,14 +141,14 @@ navbar_social: true
   ></iframe>
 </div>
 
-<div class="tool-card" id="tool-inventory" role="tabpanel" hidden>
+<div class="tool-card" id="tool-inventory" role="tabpanel" aria-labelledby="tab-tool-inventory" hidden>
   <div class="tool-card-header">
-    <i class="ti ti-package"></i>
+    <i aria-hidden="true" class="ti ti-package"></i>
     <div>
       <h3>Lab Inventory</h3>
       <p>Track reagents, lipids, and supplies stocked in the Xu Lab.</p>
     </div>
-    <a href="https://lab-inventory-2s9.pages.dev/" target="_blank" rel="noopener">Open in full ↗</a>
+    <a href="https://lab-inventory-2s9.pages.dev/" target="_blank" rel="noopener">Open in full <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
   </div>
   <iframe
     class="tool-embed"
@@ -157,14 +158,14 @@ navbar_social: true
   ></iframe>
 </div>
 
-<div class="tool-card" id="tool-dataviz" role="tabpanel" hidden>
+<div class="tool-card" id="tool-dataviz" role="tabpanel" aria-labelledby="tab-tool-dataviz" hidden>
   <div class="tool-card-header">
-    <i class="ti ti-chart-bar"></i>
+    <i aria-hidden="true" class="ti ti-chart-bar"></i>
     <div>
       <h3>Data Visualization</h3>
       <p>Explore and visualize Xu Lab experimental data.</p>
     </div>
-    <a href="https://datavisualization.cpuxuyue.workers.dev/" target="_blank" rel="noopener">Open in full ↗</a>
+    <a href="https://datavisualization.cpuxuyue.workers.dev/" target="_blank" rel="noopener">Open in full <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
   </div>
   <iframe
     class="tool-embed"
@@ -175,14 +176,29 @@ navbar_social: true
 </div>
 
 <script>
-  document.querySelectorAll('.tool-tab').forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      document.querySelectorAll('.tool-tab').forEach(function (t) {
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tool-tab'));
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
         var on = t === tab;
         t.classList.toggle('active', on);
         t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
         document.getElementById(t.dataset.target).hidden = !on;
       });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab, false); });
+      // WAI-ARIA tabs pattern: arrows move between tabs, Home/End jump to ends
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
     });
-  });
+  })();
 </script>
