@@ -8,7 +8,7 @@
 >
   {% if entry.preview %}
     {% if entry.preview contains '://' %}
-      <img class="preview" src="{{ entry.preview }}">
+      <img class="preview" src="{{ entry.preview }}" alt="">
     {% else %}
       {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
       {%
@@ -18,7 +18,7 @@
         sizes="200px"
         class="preview"
         avoid_scaling=true
-        alt=entry.preview
+        alt=""
       %}
     {% endif %}
   {% endif %}

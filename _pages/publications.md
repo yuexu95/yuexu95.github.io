@@ -6,7 +6,8 @@ nav: true
 nav_order: 3
 navbar_social: true
 _styles: >
-  .post-header { display: none; }
+  /* page title (h1) stays available to screen readers */
+  .post-header { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .post > article { margin-top: 0 !important; padding-top: 0 !important; }
 ---
 
@@ -75,6 +76,7 @@ _styles: >
     <span class="pub-main-title">Publications</span>
     <span class="pub-desc"><em>(<sup>*</sup> Co-first author; <sup>#</sup> Corresponding author)</em></span>
   </div>
+  <label for="year-filter" class="sr-only">Filter publications by year</label>
   <select id="year-filter" class="form-select" style="width: auto;">
     <option value="all">All Years</option>
     <option value="2026">2026</option>

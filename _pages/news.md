@@ -6,7 +6,8 @@ nav: true
 nav_order: 5
 navbar_social: true
 _styles: >
-  .post-header { display: none; }
+  /* page title (h1) stays available to screen readers */
+  .post-header { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .post > article { margin-top: 0 !important; padding-top: 0 !important; }
 ---
 
@@ -26,6 +27,6 @@ _styles: >
 }
 </style>
 
-<div class="sec-title">News</div>
+<h2 class="sec-title">News</h2>
 
 {% include news.liquid limit=false %}

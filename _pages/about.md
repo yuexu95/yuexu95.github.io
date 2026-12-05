@@ -106,7 +106,7 @@ announcements:
 .sec-more {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #1a7fff !important;
+  color: var(--global-accent-color) !important;
   text-decoration: none !important;
   white-space: nowrap;
 }
@@ -166,7 +166,7 @@ announcements:
   margin-bottom: 0.8rem;
 }
 .rc-icon-wrap i { font-size: 1.4rem; color: #4da6ff; }
-.research-card h5 {
+.research-card h3 {
   font-size: 1rem;
   font-weight: 700;
   margin: 0 0 0.4rem;
@@ -182,7 +182,7 @@ announcements:
   margin-top: auto;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #1a7fff;
+  color: var(--global-accent-color);
 }
 .research-card:hover .rc-more { text-decoration: underline; }
 
@@ -215,7 +215,7 @@ announcements:
 /* ── Abbr badges (Cell, Nat. Biotechnol., etc.) ─ */
 .publications abbr.badge {
   background: transparent !important;
-  color: #1a7fff !important;
+  color: var(--global-accent-color) !important;
   border: 1.5px solid #4da6ff !important;
   font-size: 0.72rem !important;
   font-weight: 600 !important;
@@ -240,7 +240,8 @@ announcements:
   letter-spacing: 0 !important;
 }
 .publications .btn.btn-sm.z-depth-0:hover {
-  background: #4da6ff !important;
+  background: #0b5cc7 !important;
+  border-color: #0b5cc7 !important;
   color: #fff !important;
 }
 
@@ -297,7 +298,7 @@ announcements:
   line-height: 1.3;
 }
 .compact-pub-card:hover .compact-pub-journal {
-  color: #1a7fff;
+  color: var(--global-accent-color);
 }
 .compact-pub-year {
   font-style: normal;
@@ -317,43 +318,43 @@ announcements:
 <div class="hero-wrap">
   <div class="hero-bg"></div>
   <div class="hero-content">
-    <div class="hero-title">Xu Lab</div>
-    <div class="hero-subtitle"><i class="ti ti-building-hospital"></i>Center for Molecular Oncology and Cellular Therapeutics (MOCT)</div>
-    <div class="hero-subtitle"><i class="ti ti-map-pin"></i>Children's Mercy Research Institute, Kansas City, MO</div>
+    <h1 class="hero-title">Xu Lab</h1>
+    <div class="hero-subtitle"><i class="ti ti-building-hospital" aria-hidden="true"></i>Center for Molecular Oncology and Cellular Therapeutics (MOCT)</div>
+    <div class="hero-subtitle"><i class="ti ti-map-pin" aria-hidden="true"></i>Children's Mercy Research Institute, Kansas City, MO</div>
     <div class="hero-tagline">
       Engineering AI-driven platforms and ionizable lipid nanoparticles to transform nucleic acid delivery into precision medicine for pediatric cancer and genetic diseases.
     </div>
     <div class="hero-buttons">
-      <a class="btn-hp" href="/news/"><i class="ti ti-news"></i>News</a>
-      <a class="btn-hp" href="/members/"><i class="ti ti-users"></i>Members</a>
-      <a class="btn-hp" href="/join/"><i class="ti ti-user-plus"></i>Join Us</a>
+      <a class="btn-hp" href="/news/"><i class="ti ti-news" aria-hidden="true"></i>News</a>
+      <a class="btn-hp" href="/members/"><i class="ti ti-users" aria-hidden="true"></i>Members</a>
+      <a class="btn-hp" href="/join/"><i class="ti ti-user-plus" aria-hidden="true"></i>Join Us</a>
     </div>
   </div>
 </div>
 
 <!-- ── RESEARCH ───────────────────────────────────── -->
 <div class="sec-head">
-  <div class="sec-title">Research Focus</div>
-  <a class="sec-more" href="/research/">All research →</a>
+  <h2 class="sec-title">Research Focus</h2>
+  <a class="sec-more" href="/research/">All research <span aria-hidden="true">→</span></a>
 </div>
 
 <div class="research-grid">
   <a class="research-card" href="/research/#lnp-engineering">
-    <div class="rc-icon-wrap"><i class="ti ti-flask"></i></div>
-    <h5>Lipid Nanoparticle Engineering</h5>
+    <div class="rc-icon-wrap"><i class="ti ti-flask" aria-hidden="true"></i></div>
+    <h3>Lipid Nanoparticle Engineering</h3>
     <p>Combinatorial ionizable-lipid libraries built on automated self-driving platforms, generating standardized structure–activity datasets.</p>
-    <span class="rc-more">Learn more →</span>
+    <span class="rc-more">Learn more <span aria-hidden="true">→</span></span>
   </a>
   <a class="research-card" href="/research/#ai-delivery">
-    <div class="rc-icon-wrap"><i class="ti ti-brain"></i></div>
-    <h5>AI for Drug Delivery</h5>
+    <div class="rc-icon-wrap"><i class="ti ti-brain" aria-hidden="true"></i></div>
+    <h3>AI for Drug Delivery</h3>
     <p>Foundation models trained on these datasets to discover and optimize lipids with tunable organ tropism.</p>
-    <span class="rc-more">Learn more →</span>
+    <span class="rc-more">Learn more <span aria-hidden="true">→</span></span>
   </a>
   <a class="research-card" href="/research/#immunotherapy">
-    <div class="rc-icon-wrap"><i class="ti ti-dna"></i></div>
-    <h5>Gene Therapeutics</h5>
+    <div class="rc-icon-wrap"><i class="ti ti-dna" aria-hidden="true"></i></div>
+    <h3>Gene Therapeutics</h3>
     <p>Organ-targeted carriers translated into precise in vivo nucleic acid medicines against pediatric tumors.</p>
-    <span class="rc-more">Learn more →</span>
+    <span class="rc-more">Learn more <span aria-hidden="true">→</span></span>
   </a>
 </div>
