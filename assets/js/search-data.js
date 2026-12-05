@@ -11,7 +11,7 @@ ninja.data = [{
     },
   },{id: "nav-home",
           title: "Home",
-          description: "",
+          description: "The Xu Lab at the Children&#39;s Mercy Research Institute designs lipid nanoparticles with AI, in silico and in the lab, to treat children with cancer.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/";
