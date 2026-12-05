@@ -48,6 +48,23 @@
     {{ content }}
     <script>
       (function () {
+        // Phones: one wide figure would be tiny, so show the plate and the nanoparticle as two stacked crops.
+        var fig = document.querySelector('.plate-fig');
+        if (!fig || !matchMedia('(max-width: 860px)').matches) return;
+        var svg = fig.querySelector('svg');
+        var lnp = svg.cloneNode(true);
+        svg.setAttribute('viewBox', '-4 68 548 334');
+        svg.classList.add('fig-plate');
+        lnp.setAttribute('viewBox', '628 22 424 426');
+        lnp.classList.add('fig-lnp');
+        lnp.setAttribute('aria-hidden', 'true');
+        lnp.removeAttribute('role');
+        lnp.querySelector('defs').remove();
+        svg.after(lnp);
+      })();
+    </script>
+    <script>
+      (function () {
         // Journal covers on touch screens (no hover): the first tap picks a cover and enlarges it; a second tap opens the article.
         // With a mouse, hovering already enlarges a cover, so one click opens it.
         var box = document.querySelector('.covers');
