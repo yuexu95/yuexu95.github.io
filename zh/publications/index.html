@@ -32,8 +32,9 @@
 .labfoot a{color:#EDEFF2;text-decoration:underline;text-decoration-color:#084E86;text-underline-offset:3px}
 .labfoot a:hover{color:#8FCBF5}
 @media (prefers-reduced-motion:reduce){.labnav .mainnav a,.labnav .mainnav a::after{transition:none}}
-@media (max-width:860px){.labnav .mainnav{order:1;width:100%;font-size:clamp(11px,3.1vw,17px);gap:clamp(7px,2.2vw,16px);flex-wrap:nowrap;white-space:nowrap}.labnav a.labnav-home{order:2;font-size:17px;margin-right:0}.labnav .langswitch{order:3}}
+@media (max-width:860px){.labnav{flex-wrap:wrap;column-gap:8px;row-gap:6px}.labnav .mainnav{order:1;flex:1 1 0;min-width:0;font-size:clamp(9px,2.5vw,17px);gap:clamp(4px,1.3vw,16px);flex-wrap:nowrap;white-space:nowrap}.labnav .langswitch{order:2;flex:none;font-size:clamp(10px,2.6vw,14px);padding:2px}.labnav .langswitch>*{padding:2px 7px}.labnav a.labnav-home{order:3;flex-basis:100%;font-size:17px;margin-right:0}}
 
+@media (max-width:340px){.labnav .mainnav{flex-basis:100%;flex-wrap:wrap;row-gap:4px}}
 
     </style> </head> <body class=" sticky-bottom-footer"> <a class="skip-link" href="#main-content">跳到主要内容</a> <header class="labhead"><nav class="labnav" aria-label="主导航"> <a class="labnav-home" href="/zh/">Xu Lab</a> <div class="mainnav"> <a href="/zh/research/">平台</a><a href="/zh/publications/" aria-current="page">论文</a><a href="/zh/members/">成员</a><a href="/zh/news/">动态</a><a href="/zh/resources/">资源</a><a href="/zh/join/" class="labnav-cta">合作与加入</a> </div> <div class="langswitch"> <a href="/publications/" lang="en" hreflang="en">EN</a> <span aria-current="true">中文</span> </div> </nav> </header> <div id="main-content" tabindex="-1" class="container mt-5" role="main"> <style type="text/css">
     /* page title (h1) stays available to screen readers */ .post-header { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; } .post > article { margin-top: 0 !important; padding-top: 0 !important; }
