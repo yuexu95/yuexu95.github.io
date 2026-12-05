@@ -147,8 +147,7 @@ body{margin:0;background-color:#15171A;background-image:radial-gradient(circle,#
   .plate-fig svg.fig-lnp{width:86%;margin:-4px auto 0}
   .plate-fig figcaption{font-size:12px!important}
   .fig-lnp .callout{display:none}
-  .lnp-tip{position:absolute;z-index:3;padding:4px 12px;border-radius:999px;background:#F2CF4E;color:#15171A;font-size:14px;font-weight:600;line-height:1.4;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,calc(-100% - 4px)) scale(.9);transition:opacity .15s,transform .15s}
-  .lnp-tip.on{opacity:1;transform:translate(-50%,calc(-100% - 14px)) scale(1);transition:opacity .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+  .fig-lnp{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
   #people .person{gap:16px}
   #people .person img{width:72px!important;height:72px!important}
   #people .g{gap:20px!important}
@@ -190,4 +189,13 @@ body{margin:0;background-color:#15171A;background-image:radial-gradient(circle,#
   .lnp-halo{animation:none;opacity:0}
   .callout path,.callout circle,.callout text,.c-ion circle,.c-help circle,.c-peghead circle,.c-chol polygon,#recognition li,#recognition li>span{transition:none!important}
 }
+/* a clicked or tapped LNP part grows in place, with its name in a tag beside it */
+.lnp-zoomed{transform-box:fill-box;transform-origin:center;transform:scale(var(--zs,2.4));filter:drop-shadow(0 0 3px rgba(242,207,78,.9));transition:transform .5s cubic-bezier(.34,1.56,.64,1),filter .3s}
+.c-help>*,.c-peghead>*,.c-ion>*,.c-chol>*,.c-peg>*,.c-gene{transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+.lnp-zooming .micelle,.lnp-zooming .lnp-shell{animation-play-state:paused!important}
+.lnp-tip{position:absolute;z-index:3;padding:4px 12px;border-radius:999px;background:#F2CF4E;color:#15171A;font-size:14px;font-weight:600;line-height:1.4;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-6px,-50%);transition:opacity .15s,transform .15s}
+.lnp-tip.to-left{transform:translate(calc(-100% + 6px),-50%)}
+.lnp-tip.on{opacity:1;transform:translate(0,-50%);transition:opacity .2s .15s,transform .35s .15s cubic-bezier(.34,1.56,.64,1)}
+.lnp-tip.to-left.on{transform:translate(-100%,-50%)}
+@media (prefers-reduced-motion:reduce){.lnp-zoomed,.lnp-tip,.lnp-tip.on{transition:none}}
 {% endraw %}

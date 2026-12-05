@@ -48,35 +48,52 @@
     {{ content }}
     <script>
       (function () {
-        // Phones: one wide figure would be tiny, so show the plate and the nanoparticle as two stacked crops.
+        // LNP parts: a click or tap on a part enlarges it and shows its name in a tag beside it.
+        // Phones also split the wide figure into two stacked crops (plate, then nanoparticle) so each fills the width.
         var fig = document.querySelector('.plate-fig');
-        if (!fig || !matchMedia('(max-width: 860px)').matches) return;
+        if (!fig) return;
         var svg = fig.querySelector('svg');
-        var lnp = svg.cloneNode(true);
-        svg.setAttribute('viewBox', '-4 68 548 334');
-        svg.classList.add('fig-plate');
-        lnp.setAttribute('viewBox', '628 22 424 426');
-        lnp.classList.add('fig-lnp');
-        lnp.setAttribute('aria-hidden', 'true');
-        lnp.removeAttribute('role');
-        lnp.querySelector('defs').remove();
-        svg.after(lnp);
-        // The labels sit outside the crop, so a tap on a part shows its name in a small tag at the tap point.
+        var phone = matchMedia('(max-width: 860px)').matches;
+        var lnp = svg;
+        if (phone) {
+          lnp = svg.cloneNode(true);
+          svg.setAttribute('viewBox', '-4 68 548 334');
+          svg.classList.add('fig-plate');
+          lnp.setAttribute('viewBox', '628 22 424 426');
+          lnp.classList.add('fig-lnp');
+          lnp.setAttribute('aria-hidden', 'true');
+          lnp.removeAttribute('role');
+          lnp.querySelector('defs').remove();
+          svg.after(lnp);
+        }
         var keys = { 'c-peg': 'peg', 'c-peghead': 'peg', 'c-help': 'help', 'c-gene-hit': 'gene', 'c-gene': 'gene', 'c-chol': 'chol', 'c-ion': 'ion' };
+        var zoomBy = { peg: 2.2, help: 2.6, gene: 2.1, chol: 2.4, ion: 2.6 };
         var tip = document.createElement('div');
         tip.className = 'lnp-tip';
-        tip.setAttribute('role', 'status');
+        tip.setAttribute('aria-hidden', 'true');
         fig.style.position = 'relative';
         fig.appendChild(tip);
+        var zoomed = [];
         function keyAt(target) {
           for (var n = target; n && n !== lnp; n = n.parentNode) {
-            for (var c in keys) if (n.classList && n.classList.contains(c)) return keys[c];
+            for (var c in keys) if (n.classList && n.classList.contains(c)) return { key: keys[c], el: n === target ? target : null, group: n };
           }
           return null;
         }
-        lnp.addEventListener('click', function (e) {
-          // the lipid heads are small on a phone, so also look a few pixels around the tap
-          var key = keyAt(e.target);
+        function clear() {
+          zoomed.forEach(function (z) {
+            z.classList.remove('lnp-zoomed');
+          });
+          zoomed = [];
+          lnp.classList.remove('lnp-zooming');
+          tip.classList.remove('on');
+        }
+        function show(e, probe) {
+          // the lipid heads are small on a phone, so a touch also looks a few pixels around the finger
+          // touch events can be snapped to a nearby shape, so ask what is really under the finger
+          var under = probe && document.elementFromPoint(e.clientX, e.clientY);
+          var target = under && lnp.contains(under) ? under : e.target,
+            found = keyAt(target);
           var probes = [
             [0, -8],
             [8, 0],
@@ -91,26 +108,65 @@
             [0, 14],
             [-14, 0],
           ];
-          for (var i = 0; !key && i < probes.length; i++) {
+          for (var i = 0; probe && !found && i < probes.length; i++) {
             var hit = document.elementFromPoint(e.clientX + probes[i][0], e.clientY + probes[i][1]);
-            if (hit && lnp.contains(hit)) key = keyAt(hit);
+            if (hit && lnp.contains(hit) && (found = keyAt(hit))) target = hit;
           }
-          var label = key && lnp.querySelector('.callout-' + key + ' text');
-          if (!label) {
-            tip.classList.remove('on');
-            return;
+          var label = found && lnp.querySelector('.callout-' + found.key + ' text');
+          if (!label) return clear();
+          if (zoomed.indexOf(found.key === 'gene' ? target.parentNode.querySelector('.c-gene') : target) > -1) return;
+          clear();
+          // the part to enlarge: the tapped shape itself; for cargo, the RNA coil; for cholesterol, both rings
+          var parts = [target];
+          if (found.key === 'gene') parts = [target.parentNode.querySelector('.c-gene')];
+          if (found.key === 'chol' && target.tagName === 'polygon') {
+            var all = Array.prototype.slice.call(target.parentNode.children),
+              k = all.indexOf(target);
+            parts = [all[k - (k % 2)], all[k - (k % 2) + 1]].filter(Boolean);
           }
-          var r = fig.getBoundingClientRect();
+          parts.forEach(function (el) {
+            el.style.setProperty('--zs', zoomBy[found.key]);
+            el.classList.add('lnp-zoomed');
+          });
+          zoomed = parts;
+          lnp.classList.add('lnp-zooming');
+          // place the tag beside the enlarged part, on whichever side has room
+          var fr = fig.getBoundingClientRect(),
+            box = { l: 1e9, t: 1e9, r: -1e9, b: -1e9 };
+          parts.forEach(function (el) {
+            var b = el.getBoundingClientRect();
+            box.l = Math.min(box.l, b.left);
+            box.t = Math.min(box.t, b.top);
+            box.r = Math.max(box.r, b.right);
+            box.b = Math.max(box.b, b.bottom);
+          });
+          var cx = (box.l + box.r) / 2,
+            cy = (box.t + box.b) / 2,
+            reach = (Math.max(box.r - box.l, box.b - box.t) * zoomBy[found.key]) / 2 + 10;
+          if (!phone) return; // desktop: the label column on the right already names the part
           tip.textContent = label.textContent;
-          tip.classList.remove('on');
-          var half = tip.offsetWidth / 2 + 6;
-          tip.style.left = Math.min(Math.max(e.clientX - r.left, half), r.width - half) + 'px';
-          tip.style.top = e.clientY - r.top + 'px';
+          var right = cx + reach + tip.offsetWidth < fr.right - 4;
+          tip.classList.toggle('to-left', !right);
+          tip.style.left = (right ? cx + reach : cx - reach) - fr.left + 'px';
+          tip.style.top = cy - fr.top + 'px';
           void tip.offsetWidth;
           tip.classList.add('on');
+        }
+        // the part stays enlarged while the mouse is on it or the finger is down, and returns when it leaves
+        lnp.addEventListener('pointerover', function (e) {
+          if (e.pointerType === 'mouse') show(e, false);
         });
-        document.addEventListener('click', function (e) {
-          if (!lnp.contains(e.target)) tip.classList.remove('on');
+        lnp.addEventListener('pointerleave', clear);
+        lnp.addEventListener('pointerdown', function (e) {
+          if (e.pointerType !== 'mouse') show(e, true);
+        });
+        ['pointerup', 'pointercancel'].forEach(function (t) {
+          document.addEventListener(t, function (e) {
+            if (e.pointerType !== 'mouse') clear();
+          });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') clear();
         });
       })();
     </script>
