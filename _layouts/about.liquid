@@ -40,28 +40,64 @@ layout: default
       {% include latest_posts.liquid %}
     {% endif %}
 
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <div class="sec-head sec-head-pubs">
-        <h2>
-          <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
-        </h2>
-        <a class="sec-more" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
-      </div>
-      {% include selected_papers.liquid %}
+    <!-- Latest news (cards) -->
+    {% if page.announcements and page.announcements.enabled %}
+      {% assign news_items = site.news | sort: 'date' | reverse %}
+      {% assign news_limit = page.announcements.limit | default: 3 %}
+      <section class="home-section" aria-labelledby="news-heading">
+        <div class="sec-head">
+          <h2 id="news-heading">
+            <a href="{{ '/news/' | relative_url }}">Latest News</a>
+          </h2>
+          <a class="sec-more" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="news-grid">
+          {% for item in news_items limit: news_limit %}
+            {% capture news_title %}{% if item.inline %}{{ item.content | strip_html | strip | emojify }}{% else %}{{ item.title }}{% endif %}{% endcapture %}
+            {% capture news_body %}
+              <time class="news-card-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
+              <p class="news-card-title">{{ news_title | strip }}</p>
+              {% if item.location %}
+                <span class="news-card-loc"><i class="ti ti-map-pin" aria-hidden="true"></i>{{ item.location }}</span>
+              {% endif %}
+            {% endcapture %}
+            {% if item.redirect %}
+              <a class="news-card" href="{{ item.redirect }}" target="_blank" rel="noopener">
+                {{- news_body -}}
+                <span class="sr-only"> (opens in new tab)</span>
+              </a>
+            {% elsif item.inline == false or item.inline == null %}
+              <a class="news-card" href="{{ item.url | relative_url }}">{{ news_body }}</a>
+            {% else %}
+              <div class="news-card">{{ news_body }}</div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </section>
     {% endif %}
 
-    <!-- News (latest items, bottom of homepage) -->
-    {% if page.announcements and page.announcements.enabled %}
-      <div class="sec-head sec-head-news">
-        <h2>
-          <a href="{{ '/news/' | relative_url }}" style="color: inherit">Latest News</a>
-        </h2>
-        <a class="sec-more" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="news-home">
-        {% include news.liquid limit=true %}
-      </div>
+    <!-- Selected papers -->
+    {% if page.selected_papers %}
+      <section class="home-section" aria-labelledby="pubs-heading">
+        <div class="sec-head">
+          <h2 id="pubs-heading">
+            <a href="{{ '/publications/' | relative_url }}">Selected Publications</a>
+          </h2>
+          <a class="sec-more" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+        </div>
+        {% include selected_papers.liquid %}
+      </section>
+    {% endif %}
+
+    <!-- Join CTA -->
+    {% if page.join_cta %}
+      <section class="join-band" aria-labelledby="join-heading">
+        <div>
+          <h2 id="join-heading">Join the Xu Lab</h2>
+          <p>We welcome postdoctoral scholars, graduate students, and undergraduates excited about lipid nanoparticles, AI, and pediatric medicine.</p>
+        </div>
+        <a class="btn-hp btn-primary-hp" href="{{ '/join/' | relative_url }}"><i class="ti ti-user-plus" aria-hidden="true"></i>Open positions</a>
+      </section>
     {% endif %}
 
     <!-- Social -->

@@ -6,6 +6,7 @@ nav: true
 nav_order: 1
 selected_papers: true
 no_top_margin: true
+join_cta: true
 announcements:
   enabled: true
   scrollable: false
@@ -20,11 +21,12 @@ announcements:
 /* ── Hero ─────────────────────────────────────── */
 .hero-wrap {
   position: relative;
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
-  margin: 1rem 0 2.6rem;
-  min-height: 18.75rem;
+  margin: 1rem 0 3rem;
+  min-height: 26rem;
   display: flex;
+  background: #06121f;
 }
 .hero-bg {
   position: absolute;
@@ -37,57 +39,77 @@ announcements:
   position: relative;
   z-index: 1;
   width: 100%;
-  padding: 2rem 2.2rem 1.8rem;
-  background: linear-gradient(to top, rgba(5,15,30,0.9) 0%, rgba(5,15,30,0.55) 55%, rgba(5,15,30,0.1) 100%);
+  padding: 3rem 2.75rem 2.5rem;
+  /* darker on the left where the text sits, so the photo still shows on the right */
+  background:
+    linear-gradient(90deg, rgba(5,15,30,0.94) 0%, rgba(5,15,30,0.82) 45%, rgba(5,15,30,0.35) 100%),
+    linear-gradient(to top, rgba(5,15,30,0.6) 0%, rgba(5,15,30,0) 60%);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
 }
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #cfe6ff;
+  background: rgba(77,166,255,0.16);
+  border: 1px solid rgba(77,166,255,0.45);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  margin-bottom: 1.1rem;
+}
+.hero-eyebrow i { font-size: 0.95rem; color: #7cc0ff; }
 .hero-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #9ccfff;
+  margin: 0 0 0.35rem;
+}
+.hero-mission {
   font-size: 2.6rem;
   font-weight: 800;
   color: #fff;
-  line-height: 1.1;
-  margin-bottom: 0.5rem;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  line-height: 1.12;
+  max-width: 40rem;
+  margin: 0 0 1rem;
+  letter-spacing: -0.01em;
 }
-.hero-subtitle {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 1.15rem;
-  color: #dbe9f6;
-  margin-bottom: 0.15rem;
-  text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+.hero-mission em {
+  font-style: normal;
+  color: #7cc0ff;
 }
-.hero-subtitle i { color: #4da6ff; font-size: 1.2rem; }
 .hero-tagline {
-  font-size: 1.2rem;
-  color: #f0f8ff;
-  max-width: 46rem;
+  font-size: 1.08rem;
+  color: #e3eef9;
+  max-width: 38rem;
   line-height: 1.65;
-  margin: 0.9rem 0 1.3rem;
-  text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+  margin: 0 0 1.6rem;
 }
 .hero-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.65rem;
 }
 .btn-hp {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.55rem 1.1rem;
+  gap: 0.45rem;
+  padding: 0.65rem 1.25rem;
   border-radius: 999px;
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none !important;
-  transition: all 0.2s ease;
-  border: 1px solid rgba(255,255,255,0.45);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  border: 1px solid rgba(255,255,255,0.5);
   color: #fff !important;
   background: rgba(255,255,255,0.08);
-  backdrop-filter: blur(4px);
 }
 .btn-hp i { font-size: 1.05rem; }
 .btn-hp:hover {
@@ -95,8 +117,27 @@ announcements:
   border-color: #fff;
   transform: translateY(-2px);
 }
+.btn-hp.btn-primary-hp {
+  background: #fff;
+  border-color: #fff;
+  color: #0a2a4a !important;
+}
+.btn-hp.btn-primary-hp:hover { background: #dcecff; border-color: #dcecff; }
+.hero-affil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-top: 2rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(255,255,255,0.18);
+  font-size: 0.88rem;
+  color: #c9d8e8;
+}
+.hero-affil span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.hero-affil i { color: #7cc0ff; font-size: 1rem; }
 
 /* ── Section title ────────────────────────────── */
+.home-section { margin-bottom: 3rem; }
 .sec-head {
   display: flex;
   align-items: baseline;
@@ -114,102 +155,209 @@ announcements:
 .sec-title,
 .sec-head h2,
 .post article > h2 {
-  font-size: 1.25rem !important;
+  font-size: 1.35rem !important;
   font-weight: 700 !important;
-  margin-bottom: 1rem !important;
+  margin-bottom: 1.1rem !important;
   margin-top: 0 !important;
   padding-bottom: 0.45rem !important;
   border-bottom: 3px solid #4da6ff !important;
   display: inline-block !important;
 }
-.sec-head-pubs { margin-top: 2.6rem; }
-.sec-head-news { margin-top: 2.6rem; }
-/* latest news list at the bottom of the homepage */
-.news-home .news { font-size: 0.95rem !important; }
 .sec-head h2 a,
 .post article > h2 a {
   text-decoration: none !important;
   color: inherit !important;
 }
+.sec-lead {
+  font-size: 0.95rem;
+  color: var(--global-text-color-light);
+  max-width: 46rem;
+  margin: -0.3rem 0 1.2rem;
+}
 
 /* ── Research focus cards ─────────────────────── */
 .research-grid {
   display: grid;
-  /* three equal cards spanning the centered page column */
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.1rem;
 }
 .research-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--global-divider-color, #e0e0e0);
-  border-radius: 12px;
-  padding: 1.2rem 1.2rem 1rem;
-  background: rgba(77,166,255,0.04);
+  border-radius: 14px;
+  padding: 1.4rem 1.4rem 1.2rem;
+  background: var(--global-card-bg-color);
   text-decoration: none !important;
   color: inherit !important;
+  overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+/* accent bar along the top of each card */
+.research-card::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #1a5276, #4da6ff);
 }
 .research-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 28px rgba(0,0,0,0.1);
   border-color: #4da6ff;
 }
+.rc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+.rc-num {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--global-text-color-light);
+}
 .rc-icon-wrap {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 12px;
   background: linear-gradient(135deg, #0a2a4a, #1a5276);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 0.8rem;
 }
-.rc-icon-wrap i { font-size: 1.4rem; color: #4da6ff; }
+.rc-icon-wrap i { font-size: 1.45rem; color: #7cc0ff; }
 .research-card h3 {
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.45rem;
   color: var(--global-text-color);
 }
 .research-card p {
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: var(--global-text-color-light, #666);
-  margin: 0 0 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--global-text-color-light);
+  margin: 0 0 1rem;
 }
 .rc-more {
   margin-top: auto;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--global-accent-color);
 }
 .research-card:hover .rc-more { text-decoration: underline; }
 
+/* ── Latest news cards ────────────────────────── */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+.news-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  border: 1px solid var(--global-divider-color, #e0e0e0);
+  border-radius: 14px;
+  padding: 1.2rem 1.3rem;
+  background: var(--global-card-bg-color);
+  color: inherit !important;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+a.news-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.1);
+  border-color: #4da6ff;
+}
+.news-card-date {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--global-accent-color);
+  background: rgba(77,166,255,0.12);
+  border-radius: 6px;
+  padding: 0.2rem 0.55rem;
+}
+.news-card-title {
+  font-size: 0.97rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--global-text-color);
+  margin: 0;
+}
+a.news-card:hover .news-card-title { color: var(--global-accent-color); }
+.news-card-loc {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--global-text-color-light);
+}
+
+/* ── Join CTA band ────────────────────────────── */
+.join-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 3rem 0 2rem;
+  padding: 2rem 2.2rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0a2a4a 0%, #154360 100%);
+  color: #fff;
+}
+.join-band h2 {
+  font-size: 1.4rem !important;
+  font-weight: 800 !important;
+  color: #fff !important;
+  margin: 0 0 0.4rem !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.join-band p { color: #d4e6f5; margin: 0; max-width: 40rem; line-height: 1.6; }
+.join-band .btn-hp { flex-shrink: 0; }
+
+@media (max-width: 900px) {
+  .news-grid { grid-template-columns: 1fr; gap: 0.8rem; }
+  .news-card { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 0.8rem; }
+  .news-card-title { flex: 1 1 60%; }
+  .news-card-loc { flex-basis: 100%; margin-top: 0; }
+}
 @media (max-width: 760px) {
   .research-grid { grid-template-columns: 1fr; }
   /* icon on the left, title stacked above description on the right */
   .research-card {
     display: grid;
     grid-template-columns: auto 1fr;
-    column-gap: 0.9rem;
+    column-gap: 0.95rem;
     align-items: start;
-    padding: 1rem;
+    padding: 1.1rem 1rem 1rem;
   }
-  .rc-icon-wrap { grid-row: span 2; margin-bottom: 0; }
-  .rc-more { display: none; }
+  .rc-top { grid-row: span 2; margin-bottom: 0; }
+  .rc-num, .rc-more { display: none; }
   .research-card p { margin: 0; }
+  .join-band { flex-direction: column; align-items: flex-start; padding: 1.6rem 1.4rem; }
 }
 @media (max-width: 600px) {
-  .hero-wrap { min-height: 240px; margin-bottom: 2rem; }
-  .hero-content { padding: 1.3rem 1.1rem; }
-  .hero-title { font-size: 1.7rem; }
-  .hero-subtitle { font-size: 0.85rem; align-items: flex-start; }
-  .hero-subtitle i { margin-top: 0.15rem; }
-  .hero-tagline { font-size: 0.92rem; line-height: 1.55; margin: 0.7rem 0 1rem; }
-  .hero-buttons { gap: 0.45rem; }
-  .btn-hp { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
-  .sec-head-pubs, .sec-head-news { margin-top: 2rem; }
+  .hero-wrap { min-height: 0; margin-bottom: 2.2rem; }
+  .hero-content {
+    padding: 1.6rem 1.25rem 1.4rem;
+    background: linear-gradient(to top, rgba(5,15,30,0.95) 0%, rgba(5,15,30,0.85) 60%, rgba(5,15,30,0.6) 100%);
+  }
+  .hero-eyebrow { font-size: 0.68rem; padding: 0.25rem 0.65rem; margin-bottom: 0.9rem; }
+  .hero-title { font-size: 1rem; }
+  .hero-mission { font-size: 1.75rem; }
+  .hero-tagline { font-size: 0.95rem; line-height: 1.55; margin-bottom: 1.2rem; }
+  .hero-buttons { gap: 0.5rem; }
+  .btn-hp { padding: 0.5rem 0.95rem; font-size: 0.85rem; }
+  .hero-affil { font-size: 0.8rem; margin-top: 1.4rem; }
+  .home-section { margin-bottom: 2.2rem; }
 }
 
 /* ── Abbr badges (Cell, Nat. Biotechnol., etc.) ─ */
@@ -315,46 +463,62 @@ announcements:
 </style>
 
 <!-- ── HERO ─────────────────────────────────────── -->
-<div class="hero-wrap">
+<section class="hero-wrap" aria-labelledby="hero-title">
   <div class="hero-bg"></div>
   <div class="hero-content">
-    <h1 class="hero-title">Xu Lab</h1>
-    <div class="hero-subtitle"><i class="ti ti-building-hospital" aria-hidden="true"></i>Center for Molecular Oncology and Cellular Therapeutics (MOCT)</div>
-    <div class="hero-subtitle"><i class="ti ti-map-pin" aria-hidden="true"></i>Children's Mercy Research Institute, Kansas City, MO</div>
-    <div class="hero-tagline">
-      Engineering AI-driven platforms and ionizable lipid nanoparticles to transform nucleic acid delivery into precision medicine for pediatric cancer and genetic diseases.
-    </div>
+    <span class="hero-eyebrow"><i class="ti ti-sparkles" aria-hidden="true"></i>Nucleic acid delivery · AI for science</span>
+    <h1 class="hero-title" id="hero-title">Xu Lab</h1>
+    <p class="hero-mission">AI-guided lipid nanoparticles for <em>pediatric precision medicine</em>.</p>
+    <p class="hero-tagline">
+      We engineer AI-driven platforms and ionizable lipid nanoparticles to turn nucleic acid delivery into precise medicines for pediatric cancer and genetic diseases.
+    </p>
     <div class="hero-buttons">
-      <a class="btn-hp" href="/news/"><i class="ti ti-news" aria-hidden="true"></i>News</a>
-      <a class="btn-hp" href="/members/"><i class="ti ti-users" aria-hidden="true"></i>Members</a>
+      <a class="btn-hp btn-primary-hp" href="/research/"><i class="ti ti-microscope" aria-hidden="true"></i>Explore our research</a>
+      <a class="btn-hp" href="/publications/"><i class="ti ti-book" aria-hidden="true"></i>Publications</a>
       <a class="btn-hp" href="/join/"><i class="ti ti-user-plus" aria-hidden="true"></i>Join Us</a>
     </div>
+    <div class="hero-affil">
+      <span><i class="ti ti-building-hospital" aria-hidden="true"></i>Center for Molecular Oncology and Cellular Therapeutics (MOCT)</span>
+      <span><i class="ti ti-map-pin" aria-hidden="true"></i>Children's Mercy Research Institute, Kansas City, MO</span>
+    </div>
   </div>
-</div>
+</section>
 
 <!-- ── RESEARCH ───────────────────────────────────── -->
-<div class="sec-head">
-  <h2 class="sec-title">Research Focus</h2>
-  <a class="sec-more" href="/research/">All research <span aria-hidden="true">→</span></a>
-</div>
+<section class="home-section" aria-labelledby="research-heading">
+  <div class="sec-head">
+    <h2 class="sec-title" id="research-heading">Research Focus</h2>
+    <a class="sec-more" href="/research/">All research <span aria-hidden="true">→</span></a>
+  </div>
+  <p class="sec-lead">Three connected programs: build the data, learn from it, and turn it into therapies.</p>
 
-<div class="research-grid">
-  <a class="research-card" href="/research/#lnp-engineering">
-    <div class="rc-icon-wrap"><i class="ti ti-flask" aria-hidden="true"></i></div>
-    <h3>Lipid Nanoparticle Engineering</h3>
-    <p>Combinatorial ionizable-lipid libraries built on automated self-driving platforms, generating standardized structure–activity datasets.</p>
-    <span class="rc-more">Learn more <span aria-hidden="true">→</span></span>
-  </a>
-  <a class="research-card" href="/research/#ai-delivery">
-    <div class="rc-icon-wrap"><i class="ti ti-brain" aria-hidden="true"></i></div>
-    <h3>AI for Drug Delivery</h3>
-    <p>Foundation models trained on these datasets to discover and optimize lipids with tunable organ tropism.</p>
-    <span class="rc-more">Learn more <span aria-hidden="true">→</span></span>
-  </a>
-  <a class="research-card" href="/research/#immunotherapy">
-    <div class="rc-icon-wrap"><i class="ti ti-dna" aria-hidden="true"></i></div>
-    <h3>Gene Therapeutics</h3>
-    <p>Organ-targeted carriers translated into precise in vivo nucleic acid medicines against pediatric tumors.</p>
-    <span class="rc-more">Learn more <span aria-hidden="true">→</span></span>
-  </a>
-</div>
+  <div class="research-grid">
+    <a class="research-card" href="/research/#lnp-engineering">
+      <div class="rc-top">
+        <div class="rc-icon-wrap"><i class="ti ti-flask" aria-hidden="true"></i></div>
+        <span class="rc-num" aria-hidden="true">01</span>
+      </div>
+      <h3>Lipid Nanoparticle Engineering</h3>
+      <p>Combinatorial ionizable-lipid libraries built on automated self-driving platforms, generating standardized structure–activity datasets.</p>
+      <span class="rc-more">Learn more <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="research-card" href="/research/#ai-delivery">
+      <div class="rc-top">
+        <div class="rc-icon-wrap"><i class="ti ti-brain" aria-hidden="true"></i></div>
+        <span class="rc-num" aria-hidden="true">02</span>
+      </div>
+      <h3>AI for Drug Delivery</h3>
+      <p>Foundation models trained on these datasets to discover and optimize lipids with tunable organ tropism.</p>
+      <span class="rc-more">Learn more <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="research-card" href="/research/#immunotherapy">
+      <div class="rc-top">
+        <div class="rc-icon-wrap"><i class="ti ti-dna" aria-hidden="true"></i></div>
+        <span class="rc-num" aria-hidden="true">03</span>
+      </div>
+      <h3>Gene Therapeutics</h3>
+      <p>Organ-targeted carriers translated into precise in vivo nucleic acid medicines against pediatric tumors.</p>
+      <span class="rc-more">Learn more <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+</section>
