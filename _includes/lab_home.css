@@ -122,8 +122,9 @@ body{margin:0;background-color:#15171A;background-image:radial-gradient(circle,#
   .covers a{margin-left:-28px!important}
   .covers a:first-child{margin-left:0!important}
   #top>div:nth-child(2){gap:14px!important}
-  #top>div.cmcorner{order:-1;align-items:flex-end!important;margin-bottom:-6px}
-  .cmcorner .cmlogo{width:min(210px,56vw)!important}
+  #top{position:relative}
+  #top>div.cmcorner{position:absolute;top:35px;right:22px;align-items:flex-end!important}
+  .cmcorner .cmlogo{width:min(150px,36vw)!important}
   .statement{margin:4px 0 0!important;text-align:left}
 }
 
