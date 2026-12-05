@@ -53,18 +53,37 @@
         var fig = document.querySelector('.plate-fig');
         if (!fig) return;
         var svg = fig.querySelector('svg');
-        var phone = matchMedia('(max-width: 860px)').matches;
+        // The split follows the window: a page opened narrow and then widened (or the reverse) switches back.
+        var mq = matchMedia('(max-width: 860px)');
+        var fullBox = svg.getAttribute('viewBox');
+        var crop = svg.cloneNode(true);
+        crop.setAttribute('viewBox', '628 22 424 426');
+        crop.classList.add('fig-lnp');
+        crop.setAttribute('aria-hidden', 'true');
+        crop.removeAttribute('role');
+        crop.querySelector('defs').remove();
+        var phone = false;
         var lnp = svg;
-        if (phone) {
-          lnp = svg.cloneNode(true);
-          svg.setAttribute('viewBox', '-4 68 548 334');
-          svg.classList.add('fig-plate');
-          lnp.setAttribute('viewBox', '628 22 424 426');
-          lnp.classList.add('fig-lnp');
-          lnp.setAttribute('aria-hidden', 'true');
-          lnp.removeAttribute('role');
-          lnp.querySelector('defs').remove();
-          svg.after(lnp);
+        function layout() {
+          if (typeof clear === 'function' && zoomed) {
+            clear();
+          }
+          phone = mq.matches;
+          if (phone) {
+            svg.setAttribute('viewBox', '-4 68 548 334');
+            svg.classList.add('fig-plate');
+            if (!crop.parentNode) {
+              svg.after(crop);
+            }
+            lnp = crop;
+          } else {
+            svg.setAttribute('viewBox', fullBox);
+            svg.classList.remove('fig-plate');
+            if (crop.parentNode) {
+              crop.remove();
+            }
+            lnp = svg;
+          }
         }
         var keys = { 'c-peg': 'peg', 'c-peghead': 'peg', 'c-help': 'help', 'c-gene-hit': 'gene', 'c-gene': 'gene', 'c-chol': 'chol', 'c-ion': 'ion' };
         var zoomBy = { peg: 2.2, help: 2.6, gene: 2.1, chol: 2.4, ion: 2.6 };
@@ -262,13 +281,29 @@
           tip.classList.add('on');
         }
         // the part stays enlarged while the mouse is on it or the finger is down, and returns when it leaves
-        lnp.addEventListener('pointerover', function (e) {
-          if (e.pointerType === 'mouse') show(e, false);
+        [svg, crop].forEach(function (el) {
+          el.addEventListener('pointerover', function (e) {
+            if (el === lnp && e.pointerType === 'mouse') {
+              show(e, false);
+            }
+          });
+          el.addEventListener('pointerleave', function () {
+            if (el === lnp) {
+              clear();
+            }
+          });
+          el.addEventListener('pointerdown', function (e) {
+            if (el === lnp && e.pointerType !== 'mouse') {
+              show(e, true);
+            }
+          });
         });
-        lnp.addEventListener('pointerleave', clear);
-        lnp.addEventListener('pointerdown', function (e) {
-          if (e.pointerType !== 'mouse') show(e, true);
-        });
+        layout();
+        if (mq.addEventListener) {
+          mq.addEventListener('change', layout);
+        } else {
+          mq.addListener(layout);
+        }
         ['pointerup', 'pointercancel'].forEach(function (t) {
           document.addEventListener(t, function (e) {
             if (e.pointerType !== 'mouse') clear();
