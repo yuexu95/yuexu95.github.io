@@ -32,7 +32,7 @@ a:focus-visible{outline:2px solid #3D9BE9;outline-offset:3px;border-radius:4px}
 @keyframes wellpop{0%,100%{transform:scale(1)}42%{transform:scale(1.28)}}
 @keyframes hitflash{0%,100%{transform:scale(1)}42%{transform:scale(1.42)}}
 @keyframes ringpulse{0%{transform:scale(1);opacity:1}40%{transform:scale(1.62);opacity:0}41%{transform:scale(.9);opacity:0}52%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes packet{0%{opacity:0;transform:translate(0,0)}8%{opacity:1;transform:translate(0,0)}46%{opacity:1;transform:translate(171px,10px)}56%,100%{opacity:0;transform:translate(171px,10px)}}
+@keyframes packet{0%{opacity:0;transform:translate(0,0)}8%{opacity:1;transform:translate(0,0)}46%{opacity:1;transform:translate(214px,10px)}56%,100%{opacity:0;transform:translate(214px,10px)}}
 @keyframes lnpdrift{to{transform:rotate(-360deg)}}
 @keyframes lnpbreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.016)}}
 @keyframes flowdash{to{stroke-dashoffset:-44}}
