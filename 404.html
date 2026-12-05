@@ -26,16 +26,75 @@
 .langswitch span{background:#EDEFF2;color:#15171A;font-weight:600}
 .langswitch a{color:#A3A8B0}
 .langswitch a:hover{color:#EDEFF2}
-.labfoot{padding:28px 8px 0;font-family:Inter,'Noto Sans SC',system-ui,sans-serif;font-size:14px;line-height:1.6;color:#A3A8B0}
+.labfoot{padding:28px 0 0;font-family:Inter,'Noto Sans SC',system-ui,sans-serif;font-size:14px;line-height:1.6;color:#A3A8B0}
 .labfoot p{margin:0}
 .labfoot .labfoot-date{margin-top:6px;color:#7A7F88}
 .labfoot a{color:#EDEFF2;text-decoration:underline;text-decoration-color:#084E86;text-underline-offset:3px}
 .labfoot a:hover{color:#8FCBF5}
 @media (prefers-reduced-motion:reduce){.labnav .mainnav a,.labnav .mainnav a::after{transition:none}}
-@media (max-width:860px){.labnav{flex-wrap:wrap;column-gap:8px;row-gap:6px}.labnav .mainnav{order:1;flex:1 1 0;min-width:0;font-size:clamp(9px,2.5vw,17px);gap:clamp(4px,1.3vw,16px);flex-wrap:nowrap;white-space:nowrap}.labnav .langswitch{order:2;flex:none;font-size:clamp(10px,2.6vw,14px);padding:2px}.labnav .langswitch>*{padding:2px 7px}.labnav a.labnav-home{order:3;flex-basis:100%;font-size:17px;margin-right:0}}
+/* Every width: a menu button at the top-left opens a drawer that slides in from the left. */
+.labnav{flex-wrap:nowrap;gap:14px}
+.navtoggle,.navclose{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-10px;padding:0;border:0;border-radius:10px;background:none;color:#EDEFF2;cursor:pointer}
+.navtoggle:hover,.navclose:hover{background:#1E2127}
+.navtoggle:focus-visible,.navclose:focus-visible{outline:2px solid #3D9BE9;outline-offset:2px}
+.labnav .mainnav{box-sizing:border-box;position:fixed;z-index:60;top:0;left:0;bottom:0;width:min(86vw,380px);flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;padding:16px 28px 28px;overflow-y:auto;background:#1E2127;box-shadow:12px 0 40px rgba(0,0,0,.45);font-size:24px;transform:translateX(-102%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.7,.3,1),visibility 0s linear .3s}
+.labnav.nav-open .mainnav{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+.labnav .mainnav .navclose{align-self:flex-start;margin:0 0 14px -10px}
+.labnav .mainnav a{display:flex;align-items:center;min-height:58px;border-bottom:1px solid rgba(255,255,255,.06)}
+.labnav .mainnav a::after{left:0;right:auto;width:28px;bottom:10px}
+.labnav .mainnav a.navhome{font-weight:800;letter-spacing:-0.02em;font-size:1.15em}
+.navscrim{position:fixed;inset:0;z-index:55;background:rgba(10,11,13,.6)}
+.navscrim[hidden]{display:none}
+@media (max-width:860px){
+  .labnav{gap:10px;padding:2px 0 14px}
+  .labnav a.labnav-home{font-size:19px;margin-right:0}
+  .labnav .mainnav{width:min(82vw,320px);padding:12px 22px 24px;font-size:21px}
+  .labnav .mainnav a{min-height:52px}
+  .labnav .mainnav a::after{bottom:8px}
+  .labnav .langswitch>*{padding:6px 14px}
+}
+@media (prefers-reduced-motion:reduce){.labnav .mainnav,.labnav.nav-open .mainnav{transition:none}}
 
-@media (max-width:340px){.labnav .mainnav{flex-basis:100%;flex-wrap:wrap;row-gap:4px}}
+/* Inner-page section titles match the home page's labels: small grey text after the three-dot mark. */
+html body h2.sec-title,html body .resource-header h2,html body .pub-main-title,html body .research-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 22px;padding:0;border:0;font-family:Inter,'Noto Sans SC',system-ui,sans-serif;font-size:14px;font-weight:500;line-height:1.6;letter-spacing:normal;text-transform:none;color:#A3A8B0}
+html body h2.sec-title::before,html body .resource-header h2::before,html body .pub-main-title::before,html body .research-eyebrow::before{content:"";flex:none;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Ccircle cx='3.5' cy='3.5' r='3' fill='%233D9BE9'/%3E%3Ccircle cx='10.5' cy='3.5' r='3' fill='%23084E86'/%3E%3Ccircle cx='3.5' cy='10.5' r='3' fill='%230A6FC2'/%3E%3C/svg%3E") no-repeat}
+html body .research-eyebrow i{display:none}
+html body .resource-header h2{margin-bottom:8px}
+/* Publication links: small pills on the journal's line. */
+.publications .periodical{display:inline}
+html body .post .publications ol.bibliography li div .links{display:inline-flex;flex-wrap:nowrap;gap:6px;margin:0 0 0 8px;vertical-align:1px}
+html body .post .publications ol.bibliography li div .links a.btn{margin:0;padding:0 9px;min-height:0;height:auto;border:1px solid rgba(143,203,245,.45);border-radius:999px;font-size:12px;line-height:20px;text-transform:none;color:#8FCBF5;background:none}
+html body .post .publications ol.bibliography li div .links a.btn:hover{background:rgba(61,155,233,.15);color:#EDEFF2}
 
-    </style> </head> <body class=" sticky-bottom-footer"> <a class="skip-link" href="#main-content">Skip to main content</a> <header class="labhead"><nav class="labnav" aria-label="Main"> <a class="labnav-home" href="/">Xu Lab</a> <div class="mainnav"> <a href="/research/">Platform</a><a href="/publications/">Publications</a><a href="/members/">People</a><a href="/news/">News</a><a href="/resources/">Resources</a><a href="/join/" class="labnav-cta">Join us</a> </div> <div class="langswitch"> <span aria-current="true">EN</span> <a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a> </div> </nav> </header> <div id="main-content" tabindex="-1" class="container mt-5" role="main"> <div class="post"> <div class="post-header"> <h1 class="post-title">Page not found</h1> <p class="post-description">Looks like there has been a mistake. Nothing exists here.</p> </div> <article> <p>You will be redirected to the main page within 3 seconds. If not redirected, please go back to the <a href="https://yuexu95.github.io">home page</a>.</p> </article> </div> </div> <footer class="labfoot" role="contentinfo"> <p>Children's Mercy Research Institute, 2401 Gillham Rd, Kansas City, MO 64108 · <a href="mailto:yxu@cmh.edu">yxu@cmh.edu</a></p> <p class="labfoot-date">Last updated December 2026</p> </footer> <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> <script src="/assets/js/bootstrap.bundle.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?a0db7e5d5c70cc3252b3138b0c91dcaf" type="text/javascript"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script> <script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script> <script defer src="/assets/js/common.js?e0514a05c5c95ac1a93a8dfd5249b92e"></script> <script defer src="/assets/js/copy_code.js?c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/js/mathjax-setup.js?a5bb4e6a542c546dd929b24b8b236dfd"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script> <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script> <script>
+
+    </style> </head> <body class=" sticky-bottom-footer"> <a class="skip-link" href="#main-content">Skip to main content</a> <header class="labhead"><nav class="labnav" aria-label="Main"> <button type="button" class="navtoggle" aria-controls="labnav-menu" aria-expanded="false" aria-label="Open menu"> <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </button> <a class="labnav-home" href="/">Xu Lab</a> <div class="mainnav" id="labnav-menu"> <button type="button" class="navclose" aria-label="Close menu"> <svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M6 6l12 12M18 6L6 18"></path> </svg> </button><a class="navhome" href="/">Xu Lab</a><a href="/research/">Platform</a><a href="/publications/">Publications</a><a href="/members/">People</a><a href="/news/">News</a><a href="/resources/">Resources</a><a href="/join/" class="labnav-cta">Join us</a> </div> <div class="langswitch"> <span aria-current="true">EN</span> <a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a> </div> <div class="navscrim" hidden></div> </nav> <script>
+  (function () {
+    // The tabs live in a drawer that slides in from the left.
+    var nav = document.currentScript.previousElementSibling;
+    var open = nav.querySelector('.navtoggle'),
+      close = nav.querySelector('.navclose');
+    var menu = nav.querySelector('.mainnav'),
+      scrim = nav.querySelector('.navscrim');
+    function set(on) {
+      nav.classList.toggle('nav-open', on);
+      open.setAttribute('aria-expanded', on);
+      scrim.hidden = !on;
+      document.documentElement.style.overflow = on ? 'hidden' : '';
+      (on ? menu.querySelector('a') : open).focus();
+    }
+    open.addEventListener('click', function () {
+      set(true);
+    });
+    close.addEventListener('click', function () {
+      set(false);
+    });
+    scrim.addEventListener('click', function () {
+      set(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('nav-open')) set(false);
+    });
+  })();
+</script> </header> <div id="main-content" tabindex="-1" class="container mt-5" role="main"> <div class="post"> <div class="post-header"> <h1 class="post-title">Page not found</h1> <p class="post-description">Looks like there has been a mistake. Nothing exists here.</p> </div> <article> <p>You will be redirected to the main page within 3 seconds. If not redirected, please go back to the <a href="https://yuexu95.github.io">home page</a>.</p> </article> </div> </div> <footer class="labfoot" role="contentinfo"> <p>Children's Mercy Research Institute, 2401 Gillham Rd, Kansas City, MO 64108 · <a href="mailto:yxu@cmh.edu">yxu@cmh.edu</a></p> <p class="labfoot-date">Last updated December 2026</p> </footer> <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> <script src="/assets/js/bootstrap.bundle.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?a0db7e5d5c70cc3252b3138b0c91dcaf" type="text/javascript"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script> <script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script> <script defer src="/assets/js/common.js?e0514a05c5c95ac1a93a8dfd5249b92e"></script> <script defer src="/assets/js/copy_code.js?c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/js/mathjax-setup.js?a5bb4e6a542c546dd929b24b8b236dfd"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script> <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script> <script>
     addBackToTop();
   </script> </body> </html>
