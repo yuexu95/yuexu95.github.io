@@ -6,10 +6,10 @@
 {%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
 {%- capture here -%}{{ page.url }}{%- endcapture -%}
 <nav class="labnav" aria-label="{% if zh %}主导航{% else %}Main{% endif %}">
+  {%- unless include.home %}
+    <a class="labnav-home" href="{{ '/' | relative_url }}">Xu Lab</a>
+  {%- endunless %}
   <div class="mainnav">
-    {%- unless include.home %}
-      <a class="labnav-home" href="{{ '/' | relative_url }}">Xu Lab</a>
-    {%- endunless %}
     {%- assign items = 'research|publications|members|news|resources|join' | split: '|' -%}
     {%- if zh -%}
       {%- assign labels = '平台|论文|成员|动态|资源|合作与加入' | split: '|' -%}
