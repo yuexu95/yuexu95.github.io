@@ -32,7 +32,7 @@ page_lang: zh-Hans
   </div>
   <iframe
     class="tool-embed"
-    src="https://yuexu95-formulation.hf.space"
+    src="https://yuexu95-formulation.hf.space/?__theme=dark"
     title="LNP 配方计算器"
     allow="accelerometer; camera; microphone"
   ></iframe>

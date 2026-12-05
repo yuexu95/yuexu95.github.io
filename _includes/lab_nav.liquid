@@ -25,10 +25,35 @@
   {%- assign other_href = other_fallback -%}
 {%- endif -%}
 <nav class="labnav" aria-label="{% if zh %}主导航{% else %}Main{% endif %}">
+  <button
+    type="button"
+    class="navtoggle"
+    aria-controls="labnav-menu"
+    aria-expanded="false"
+    aria-label="{% if zh %}打开菜单{% else %}Open menu{% endif %}"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </svg>
+  </button>
   {%- unless include.home %}
     <a class="labnav-home" href="{{ prefix | append: '/' | relative_url }}">Xu Lab</a>
   {%- endunless %}
-  <div class="mainnav">
+  <div class="mainnav" id="labnav-menu">
+    <button type="button" class="navclose" aria-label="{% if zh %}关闭菜单{% else %}Close menu{% endif %}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+    {%- capture home_href -%}{{ prefix }}/{%- endcapture -%}
+    <a
+      class="navhome"
+      href="{{ home_href | relative_url }}"
+      {% if here == home_href %}
+        aria-current="page"
+      {% endif %}
+      >Xu Lab</a
+    >
     {%- assign items = 'research|publications|members|news|resources|join' | split: '|' -%}
     {%- if zh -%}
       {%- assign labels = '平台|论文|成员|动态|资源|合作与加入' | split: '|' -%}
@@ -64,4 +89,34 @@
       <a href="{{ other_href | relative_url }}" lang="zh-Hans" hreflang="zh-Hans">中文</a>
     {%- endif %}
   </div>
+  <div class="navscrim" hidden></div>
 </nav>
+<script>
+  (function () {
+    // The tabs live in a drawer that slides in from the left.
+    var nav = document.currentScript.previousElementSibling;
+    var open = nav.querySelector('.navtoggle'),
+      close = nav.querySelector('.navclose');
+    var menu = nav.querySelector('.mainnav'),
+      scrim = nav.querySelector('.navscrim');
+    function set(on) {
+      nav.classList.toggle('nav-open', on);
+      open.setAttribute('aria-expanded', on);
+      scrim.hidden = !on;
+      document.documentElement.style.overflow = on ? 'hidden' : '';
+      (on ? menu.querySelector('a') : open).focus();
+    }
+    open.addEventListener('click', function () {
+      set(true);
+    });
+    close.addEventListener('click', function () {
+      set(false);
+    });
+    scrim.addEventListener('click', function () {
+      set(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('nav-open')) set(false);
+    });
+  })();
+</script>
