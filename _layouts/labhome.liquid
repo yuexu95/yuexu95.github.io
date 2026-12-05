@@ -73,7 +73,8 @@
         tip.setAttribute('aria-hidden', 'true');
         fig.style.position = 'relative';
         fig.appendChild(tip);
-        var zoomed = [];
+        var zoomed = [],
+          zoomSrc = null;
         function keyAt(target) {
           for (var n = target; n && n !== lnp; n = n.parentNode) {
             for (var c in keys) if (n.classList && n.classList.contains(c)) return { key: keys[c], el: n === target ? target : null, group: n };
@@ -85,9 +86,88 @@
             z.classList.remove('lnp-zoomed');
           });
           zoomed = [];
+          zoomSrc = null;
+          lnp.querySelectorAll('.lnp-mol').forEach(function (m) {
+            m.remove();
+          });
           lnp.classList.remove('lnp-zooming');
           tip.classList.remove('on');
         }
+        var NS = 'http://www.w3.org/2000/svg';
+        function near(a, b) {
+          return Math.abs(a - b) < 0.06;
+        }
+        function nearestHead(path, sel) {
+          var m = /M\s*([\d.]+)[ ,]([\d.]+)/.exec(path.getAttribute('d')),
+            best = null,
+            d0 = 1e9;
+          if (!m) return null;
+          lnp.querySelectorAll(sel).forEach(function (c) {
+            var d = Math.hypot(c.cx.baseVal.value - m[1], c.cy.baseVal.value - m[2]);
+            if (d < d0) ((d0 = d), (best = c));
+          });
+          return best;
+        }
+        function molecule(head, key) {
+          // copy the head, the two tail strokes that start at it, and for a PEG-lipid its PEG chain
+          var box = head.closest('.micelle') || head.closest('.lnp-shell');
+          var tails = box.querySelector(':scope > path');
+          var x = head.cx.baseVal.value,
+            y = head.cy.baseVal.value,
+            d = '',
+            re = /M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)/g,
+            m;
+          while ((m = re.exec(tails.getAttribute('d')))) if (near(+m[1], x) && near(+m[2], y)) d += m[0];
+          var g = document.createElementNS(NS, 'g');
+          g.setAttribute('class', 'lnp-mol');
+          var t = tails.cloneNode(false);
+          t.setAttribute('d', d);
+          t.setAttribute('stroke', '#8FCBF5');
+          t.setAttribute('stroke-width', '2.6');
+          g.appendChild(t);
+          if (key === 'peg') {
+            var best = null,
+              d0 = 1e9;
+            lnp.querySelectorAll('.c-peg path').forEach(function (p) {
+              var q = /M\s*([\d.]+)[ ,]([\d.]+)/.exec(p.getAttribute('d'));
+              var dd = q ? Math.hypot(q[1] - x, q[2] - y) : 1e9;
+              if (dd < d0) ((d0 = dd), (best = p));
+            });
+            if (best) {
+              var pc = best.cloneNode(false),
+                pg = best.parentNode;
+              ['fill', 'stroke', 'stroke-width', 'stroke-linecap'].forEach(function (a) {
+                if (pg.getAttribute(a)) pc.setAttribute(a, pg.getAttribute(a));
+              });
+              g.appendChild(pc);
+            }
+          }
+          var h = head.cloneNode(false);
+          h.setAttribute('fill', head.parentNode.getAttribute('fill'));
+          g.appendChild(h);
+          box.appendChild(g);
+          return g;
+        }
+        // a light tap of haptic feedback when a finger lands on a new part: the Vibration API where the browser
+        // has it (Android); iPhone Safari has none, but toggling a hidden switch control gives a system tick
+        var buzz = (function () {
+          if (navigator.vibrate)
+            return function () {
+              navigator.vibrate(12);
+            };
+          var l = document.createElement('label'),
+            i = document.createElement('input');
+          l.setAttribute('aria-hidden', 'true');
+          l.style.cssText = 'position:fixed;left:-100px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
+          i.type = 'checkbox';
+          i.setAttribute('switch', '');
+          i.tabIndex = -1;
+          l.appendChild(i);
+          document.body.appendChild(l);
+          return function () {
+            l.click();
+          };
+        })();
         function show(e, probe) {
           // the lipid heads are small on a phone, so a touch also looks a few pixels around the finger
           // touch events can be snapped to a nearby shape, so ask what is really under the finger
@@ -114,20 +194,33 @@
           }
           var label = found && lnp.querySelector('.callout-' + found.key + ' text');
           if (!label) return clear();
-          if (zoomed.indexOf(found.key === 'gene' ? target.parentNode.querySelector('.c-gene') : target) > -1) return;
+          if (target === zoomSrc) return;
           clear();
           // the part to enlarge: the tapped shape itself; for cargo, the RNA coil; for cholesterol, both rings
-          var parts = [target];
+          // the part to enlarge, as a whole molecule: a lipid is its head with both tails (a PEG-lipid also
+          // its PEG chain), drawn as a copy on top; cargo is the RNA coil; cholesterol is both rings
+          var parts = [target],
+            mol = null;
           if (found.key === 'gene') parts = [target.parentNode.querySelector('.c-gene')];
           if (found.key === 'chol' && target.tagName === 'polygon') {
             var all = Array.prototype.slice.call(target.parentNode.children),
               k = all.indexOf(target);
             parts = [all[k - (k % 2)], all[k - (k % 2) + 1]].filter(Boolean);
           }
+          if (found.key === 'peg' && target.tagName === 'path') target = nearestHead(target, '.c-peghead circle') || target;
+          if (target.tagName === 'circle' && found.key !== 'gene') parts = [(mol = molecule(target, found.key))];
+          zoomSrc = target;
+          if (probe) buzz();
           parts.forEach(function (el) {
-            el.style.setProperty('--zs', zoomBy[found.key]);
-            el.classList.add('lnp-zoomed');
+            el.style.setProperty('--zs', mol ? 2.3 : zoomBy[found.key]);
+            if (el !== mol) el.classList.add('lnp-zoomed');
           });
+          if (mol) {
+            mol.getBoundingClientRect();
+            requestAnimationFrame(function () {
+              mol.classList.add('lnp-zoomed');
+            });
+          }
           zoomed = parts;
           lnp.classList.add('lnp-zooming');
           // place the tag beside the enlarged part, on whichever side has room
@@ -142,7 +235,7 @@
           });
           var cx = (box.l + box.r) / 2,
             cy = (box.t + box.b) / 2,
-            reach = (Math.max(box.r - box.l, box.b - box.t) * zoomBy[found.key]) / 2 + 10;
+            reach = (Math.max(box.r - box.l, box.b - box.t) * (mol ? 2.3 : zoomBy[found.key])) / 2 + 10;
           if (!phone) return; // desktop: the label column on the right already names the part
           tip.textContent = label.textContent;
           var right = cx + reach + tip.offsetWidth < fr.right - 4;
