@@ -65,6 +65,9 @@ a:focus-visible{outline:2px solid #3D9BE9;outline-offset:3px;border-radius:4px}
 .pub:hover .j{background-size:100% 2px}
 #news li{transition:transform .3s cubic-bezier(.2,.7,.3,1)}
 #news li:hover{transform:translateY(-3px)}
+#people .person{display:flex;align-items:center;gap:18px}
+#people .person img{flex:none}
+#people .person p:first-of-type{margin-top:0!important}
 #people>div>div{transition:transform .35s cubic-bezier(.2,.7,.3,1)}
 #people img{transition:transform .4s cubic-bezier(.2,.7,.3,1),box-shadow .4s}
 #people>div>div:hover{transform:translateY(-3px)}
@@ -143,6 +146,9 @@ body{margin:0;background-color:#15171A;background-image:radial-gradient(circle,#
   .plate-fig svg.fig-plate,.plate-fig svg.fig-lnp{overflow:hidden!important;max-height:none!important}
   .plate-fig svg.fig-lnp{width:86%;margin:-4px auto 0}
   .plate-fig figcaption{font-size:12px!important}
+  #people .person{gap:16px}
+  #people .person img{width:72px!important;height:72px!important}
+  #people .g{gap:20px!important}
 }
 
 /* screen reader text (bootstrap is not loaded on the home page) */
