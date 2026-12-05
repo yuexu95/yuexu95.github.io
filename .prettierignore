@@ -16,3 +16,4 @@ _layouts/about.liquid
 _includes/header.liquid
 _includes/lab_home.css
 _includes/lab_chrome.css
+_includes/lab_pages/**
