@@ -45,6 +45,15 @@
         <path d="M6 6l12 12M18 6L6 18"/>
       </svg>
     </button>
+    {%- capture home_href -%}{{ prefix }}/{%- endcapture -%}
+    <a
+      class="navhome"
+      href="{{ home_href | relative_url }}"
+      {% if here == home_href %}
+        aria-current="page"
+      {% endif %}
+      >Xu Lab</a
+    >
     {%- assign items = 'research|publications|members|news|resources|join' | split: '|' -%}
     {%- if zh -%}
       {%- assign labels = '平台|论文|成员|动态|资源|合作与加入' | split: '|' -%}
@@ -84,7 +93,7 @@
 </nav>
 <script>
   (function () {
-    // Phones: the tabs live in a drawer that slides in from the left.
+    // The tabs live in a drawer that slides in from the left.
     var nav = document.currentScript.previousElementSibling;
     var open = nav.querySelector('.navtoggle'),
       close = nav.querySelector('.navclose');
@@ -108,9 +117,6 @@
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('nav-open')) set(false);
-    });
-    matchMedia('(min-width: 861px)').addEventListener('change', function (m) {
-      if (m.matches && nav.classList.contains('nav-open')) set(false);
     });
   })();
 </script>

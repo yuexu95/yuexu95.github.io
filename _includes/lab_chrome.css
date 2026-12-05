@@ -23,21 +23,26 @@
 .labfoot a{color:#EDEFF2;text-decoration:underline;text-decoration-color:#084E86;text-underline-offset:3px}
 .labfoot a:hover{color:#8FCBF5}
 @media (prefers-reduced-motion:reduce){.labnav .mainnav a,.labnav .mainnav a::after{transition:none}}
-.navtoggle,.navclose,.navscrim{display:none}
+/* Every width: a menu button at the top-left opens a drawer that slides in from the left. */
+.labnav{flex-wrap:nowrap;gap:14px}
+.navtoggle,.navclose{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-10px;padding:0;border:0;border-radius:10px;background:none;color:#EDEFF2;cursor:pointer}
+.navtoggle:hover,.navclose:hover{background:#1E2127}
+.navtoggle:focus-visible,.navclose:focus-visible{outline:2px solid #3D9BE9;outline-offset:2px}
+.labnav .mainnav{box-sizing:border-box;position:fixed;z-index:60;top:0;left:0;bottom:0;width:min(86vw,380px);flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;padding:16px 28px 28px;overflow-y:auto;background:#1E2127;box-shadow:12px 0 40px rgba(0,0,0,.45);font-size:24px;transform:translateX(-102%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.7,.3,1),visibility 0s linear .3s}
+.labnav.nav-open .mainnav{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+.labnav .mainnav .navclose{align-self:flex-start;margin:0 0 14px -10px}
+.labnav .mainnav a{display:flex;align-items:center;min-height:58px;border-bottom:1px solid rgba(255,255,255,.06)}
+.labnav .mainnav a::after{left:0;right:auto;width:28px;bottom:10px}
+.labnav .mainnav a.navhome{font-weight:800;letter-spacing:-0.02em;font-size:1.15em}
+.navscrim{position:fixed;inset:0;z-index:55;background:rgba(10,11,13,.6)}
+.navscrim[hidden]{display:none}
 @media (max-width:860px){
-  .labnav{flex-wrap:nowrap;gap:10px;padding:2px 0 14px}
-  .navtoggle,.navclose{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-10px;padding:0;border:0;border-radius:10px;background:none;color:#EDEFF2;cursor:pointer}
-  .navtoggle:hover,.navclose:hover{background:#1E2127}
-  .navtoggle:focus-visible,.navclose:focus-visible{outline:2px solid #3D9BE9;outline-offset:2px}
+  .labnav{gap:10px;padding:2px 0 14px}
   .labnav a.labnav-home{font-size:19px;margin-right:0}
-  .labnav .mainnav{box-sizing:border-box;position:fixed;z-index:60;top:0;left:0;bottom:0;width:min(82vw,320px);flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;padding:12px 22px 24px;overflow-y:auto;background:#1E2127;box-shadow:12px 0 40px rgba(0,0,0,.45);font-size:21px;transform:translateX(-102%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.7,.3,1),visibility 0s linear .3s}
-  .labnav.nav-open .mainnav{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.7,.3,1)}
-  .labnav .mainnav .navclose{margin:0 0 14px -10px}
-  .labnav .mainnav a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid rgba(255,255,255,.06)}
-  .labnav .mainnav a::after{left:0;right:auto;width:28px;bottom:8px}
-  .navscrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(10,11,13,.6)}
-  .navscrim[hidden]{display:none}
+  .labnav .mainnav{width:min(82vw,320px);padding:12px 22px 24px;font-size:21px}
+  .labnav .mainnav a{min-height:52px}
+  .labnav .mainnav a::after{bottom:8px}
   .labnav .langswitch>*{padding:6px 14px}
 }
-@media (max-width:860px) and (prefers-reduced-motion:reduce){.labnav .mainnav,.labnav.nav-open .mainnav{transition:none}}
+@media (prefers-reduced-motion:reduce){.labnav .mainnav,.labnav.nav-open .mainnav{transition:none}}
 {% endraw %}
