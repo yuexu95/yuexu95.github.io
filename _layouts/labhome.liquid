@@ -77,7 +77,11 @@
           zoomSrc = null;
         function keyAt(target) {
           for (var n = target; n && n !== lnp; n = n.parentNode) {
-            for (var c in keys) if (n.classList && n.classList.contains(c)) return { key: keys[c], el: n === target ? target : null, group: n };
+            for (var c in keys) {
+              if (n.classList && n.classList.contains(c)) {
+                return { key: keys[c], group: n };
+              }
+            }
           }
           return null;
         }
@@ -104,7 +108,10 @@
           if (!m) return null;
           lnp.querySelectorAll(sel).forEach(function (c) {
             var d = Math.hypot(c.cx.baseVal.value - m[1], c.cy.baseVal.value - m[2]);
-            if (d < d0) ((d0 = d), (best = c));
+            if (d < d0) {
+              d0 = d;
+              best = c;
+            }
           });
           return best;
         }
@@ -117,7 +124,12 @@
             d = '',
             re = /M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)/g,
             m;
-          while ((m = re.exec(tails.getAttribute('d')))) if (near(+m[1], x) && near(+m[2], y)) d += m[0];
+          var src = tails.getAttribute('d');
+          for (m = re.exec(src); m; m = re.exec(src)) {
+            if (near(+m[1], x) && near(+m[2], y)) {
+              d += m[0];
+            }
+          }
           var g = document.createElementNS(NS, 'g');
           g.setAttribute('class', 'lnp-mol');
           var t = tails.cloneNode(false);
@@ -131,7 +143,10 @@
             lnp.querySelectorAll('.c-peg path').forEach(function (p) {
               var q = /M\s*([\d.]+)[ ,]([\d.]+)/.exec(p.getAttribute('d'));
               var dd = q ? Math.hypot(q[1] - x, q[2] - y) : 1e9;
-              if (dd < d0) ((d0 = dd), (best = p));
+              if (dd < d0) {
+                d0 = dd;
+                best = p;
+              }
             });
             if (best) {
               var pc = best.cloneNode(false),
@@ -151,10 +166,11 @@
         // a light tap of haptic feedback when a finger lands on a new part: the Vibration API where the browser
         // has it (Android); iPhone Safari has none, but toggling a hidden switch control gives a system tick
         var buzz = (function () {
-          if (navigator.vibrate)
+          if (navigator.vibrate) {
             return function () {
               navigator.vibrate(12);
             };
+          }
           var l = document.createElement('label'),
             i = document.createElement('input');
           l.setAttribute('aria-hidden', 'true');
