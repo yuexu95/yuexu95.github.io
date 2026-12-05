@@ -98,6 +98,12 @@ a:focus-visible{outline:2px solid #3D9BE9;outline-offset:3px;border-radius:4px}
 /* the cover under the pointer comes forward: it opens that paper */
 .covers a:hover img,.covers a:focus-visible img{transform:translateY(-8px) scale(1.06);box-shadow:0 0 0 2px #F2CF4E,0 18px 34px -10px rgba(0,0,0,.8)}
 .covers a:focus-visible{outline:none}
+/* First click picks a cover (it grows and lifts above the stack); a second click on it opens the article. */
+.covers a{position:relative}
+.covers a.is-picked{z-index:5}
+.covers a.is-picked img,.covers a.is-picked:hover img{transform:translateY(-22px) scale(1.75);transform-origin:50% 100%;box-shadow:0 0 0 2px #F2CF4E,0 26px 44px -12px rgba(0,0,0,.85)}
+.covers .cover-hint{position:absolute;left:50%;bottom:249px;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;border-radius:999px;background:#F2CF4E;color:#15171A;font-size:12px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .25s}
+.covers a.is-picked .cover-hint{opacity:1}
 
 @media(prefers-reduced-motion:reduce){
   #top h1 .rv,.en1,.en2,.en3,.en4,#top figure,#platform,#recognition,#news,#papers,#people,#join,.flow,.lnp-shell,.lnp-core,.micelle,.covers a,.cta:hover::after{animation:none}
@@ -121,6 +127,7 @@ body{margin:0;background-color:#15171A;background-image:radial-gradient(circle,#
   .covers img{width:62px!important;height:83px!important}
   .covers a{margin-left:-28px!important}
   .covers a:first-child{margin-left:0!important}
+  .covers .cover-hint{bottom:175px}
   #top>div:nth-child(2){gap:14px!important}
   #top{position:relative}
   #top>div.cmcorner{position:absolute;top:35px;right:22px;align-items:flex-end!important}

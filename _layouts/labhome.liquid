@@ -46,5 +46,39 @@
   <body>
     <a class="skip-link" href="#main-content">{{ page.skip_text | default: 'Skip to main content' }}</a>
     {{ content }}
+    <script>
+      (function () {
+        // Journal covers on touch screens (no hover): the first tap picks a cover and enlarges it; a second tap opens the article.
+        // With a mouse, hovering already enlarges a cover, so one click opens it.
+        var box = document.querySelector('.covers');
+        if (!box || !matchMedia('(hover: none)').matches) return;
+        var zh = document.documentElement.lang.indexOf('zh') === 0;
+        var links = box.querySelectorAll('a');
+        function pick(a) {
+          links.forEach(function (l) {
+            l.classList.toggle('is-picked', l === a);
+          });
+        }
+        links.forEach(function (a) {
+          var hint = document.createElement('span');
+          hint.className = 'cover-hint';
+          hint.setAttribute('aria-hidden', 'true');
+          hint.textContent = zh ? '再点一次打开' : 'Tap again to open';
+          a.appendChild(hint);
+          a.addEventListener('click', function (e) {
+            if (!a.classList.contains('is-picked')) {
+              e.preventDefault();
+              pick(a);
+            }
+          });
+        });
+        document.addEventListener('click', function (e) {
+          if (!box.contains(e.target)) pick(null);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') pick(null);
+        });
+      })();
+    </script>
   </body>
 </html>
