@@ -19,6 +19,7 @@ a:focus-visible{outline:2px solid #3D9BE9;outline-offset:3px;border-radius:4px}
 .en1{animation:rise .8s cubic-bezier(.16,1,.3,1) .10s both}
 .en2{animation:rise .8s cubic-bezier(.16,1,.3,1) .20s both}
 .en3{animation:rise .8s cubic-bezier(.16,1,.3,1) .28s both}
+.cmcorner{align-self:start}
 .statement{grid-column:span 2;justify-self:start;width:min(600px,100%);margin:18px 0 -50px max(0px,calc(44.7% - 300px));position:relative;z-index:1;text-align:center;font-size:clamp(19px,1.9vw,25px);line-height:1.32;font-weight:500;letter-spacing:-.01em;text-wrap:balance}
 .en4{animation:rise .8s cubic-bezier(.16,1,.3,1) .36s both}
 #top figure{animation:figin 1s cubic-bezier(.16,1,.3,1) .44s both}
@@ -121,6 +122,9 @@ body{margin:0;background-color:#15171A;background-image:radial-gradient(circle,#
   .covers a{margin-left:-28px!important}
   .covers a:first-child{margin-left:0!important}
   #top>div:nth-child(2){gap:14px!important}
+  #top{position:relative}
+  #top>div.cmcorner{position:absolute;top:35px;right:22px;align-items:flex-end!important}
+  .cmcorner .cmlogo{width:min(150px,36vw)!important}
   .statement{margin:4px 0 0!important;text-align:left}
 }
 
