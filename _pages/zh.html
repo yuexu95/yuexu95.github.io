@@ -102,7 +102,7 @@ skip_text: "跳到主要内容"
       <div class="pub"><h4>Rational design and modular synthesis of biodegradable ionizable lipids via the Passerini reaction for mRNA delivery</h4><p><b class="me">Y. Xu*</b>, F. Gong*, A. Golubovic, … B. Li#</p><p><span class="j">PNAS</span>2025 · <a href="https://doi.org/10.1073/pnas.2409572122" target="_blank" rel="noopener">Paper<span class="sr-only">（在新标签页打开）</span></a></p></div>
     </div>
   </div>
-  <p style="margin: 4px 0 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.07); font-size: 13px; color: #A3A8B0">* 共同第一作者，# 通讯作者。<a href="{{ '/publications/' | relative_url }}">全部论文</a></p>
+  <p style="margin: 4px 0 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.07); font-size: 13px; color: #A3A8B0">* 共同第一作者，# 通讯作者。<a href="{{ '/zh/publications/' | relative_url }}">全部论文</a></p>
 </section>
 
 <section id="people" class="tile" style="grid-column: span 8">
@@ -125,7 +125,7 @@ skip_text: "跳到主要内容"
   <ul class="g" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px">
     {% assign lab_news = site.news | sort: 'date' | reverse %}
     {% for item in lab_news limit: 3 %}
-      <li><p style="margin: 0; font-size: 14px; color: #8FCBF5">{{ item.date | date: '%Y 年 %-m 月' }}</p><p style="margin: 4px 0 0">{% if item.redirect %}<a href="{{ item.redirect }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</p></li>
+      <li><p style="margin: 0; font-size: 14px; color: #8FCBF5">{{ item.date | date: '%Y 年 %-m 月' }}</p><p style="margin: 4px 0 0">{% if item.redirect %}<a href="{{ item.redirect }}">{{ item.title_zh | default: item.title }}</a>{% else %}{{ item.title_zh | default: item.title }}{% endif %}</p></li>
     {% endfor %}
   </ul>
 </section>

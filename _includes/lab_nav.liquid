@@ -1,13 +1,32 @@
 {%- comment -%}
   The site-wide navigation, shared by the home page and every inner page.
   include.lang: 'en' (default) or 'zh'. include.home: true on the two home pages, which carry the lab's name in their own hero.
+  Chinese pages live under /zh/ (/zh/news/ is the Chinese /news/). The 中文/EN switch goes to the same page in
+  the other language, or to that language's home page when the page has no counterpart (a news post, the 404 page).
 {%- endcomment -%}
 {%- assign zh = false -%}
-{%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
+{%- assign prefix = '' -%}
+{%- if include.lang == 'zh' -%}
+  {%- assign zh = true -%}
+  {%- assign prefix = '/zh' -%}
+{%- endif -%}
 {%- capture here -%}{{ page.url }}{%- endcapture -%}
+{%- if zh -%}
+  {%- assign other_url = here | remove_first: '/zh' -%}
+  {%- assign other_fallback = '/' -%}
+{%- else -%}
+  {%- assign other_url = here | prepend: '/zh' -%}
+  {%- assign other_fallback = '/zh/' -%}
+{%- endif -%}
+{%- assign other_page = site.pages | where: 'url', other_url | first -%}
+{%- if other_page -%}
+  {%- assign other_href = other_url -%}
+{%- else -%}
+  {%- assign other_href = other_fallback -%}
+{%- endif -%}
 <nav class="labnav" aria-label="{% if zh %}主导航{% else %}Main{% endif %}">
   {%- unless include.home %}
-    <a class="labnav-home" href="{{ '/' | relative_url }}">Xu Lab</a>
+    <a class="labnav-home" href="{{ prefix | append: '/' | relative_url }}">Xu Lab</a>
   {%- endunless %}
   <div class="mainnav">
     {%- assign items = 'research|publications|members|news|resources|join' | split: '|' -%}
@@ -17,7 +36,12 @@
       {%- assign labels = 'Platform|Publications|People|News|Resources|Join us' | split: '|' -%}
     {%- endif -%}
     {%- for item in items -%}
-      {%- capture href -%}/{{ item }}/{%- endcapture -%}
+      {%- capture href -%}{{ prefix }}/{{ item }}/{%- endcapture -%}
+      {%- comment -%} a Chinese tab without its own Chinese page yet links to the English page {%- endcomment -%}
+      {%- assign target = site.pages | where: 'url', href | first -%}
+      {%- unless target -%}
+        {%- capture href -%}/{{ item }}/{%- endcapture -%}
+      {%- endunless -%}
       <a
         href="{{ href | relative_url }}"
         {% if item == 'join' %}
@@ -33,11 +57,11 @@
   </div>
   <div class="langswitch">
     {%- if zh %}
-      <a href="{{ '/' | relative_url }}" lang="en" hreflang="en">EN</a>
+      <a href="{{ other_href | relative_url }}" lang="en" hreflang="en">EN</a>
       <span aria-current="true">中文</span>
     {%- else %}
       <span aria-current="true">EN</span>
-      <a href="{{ '/zh/' | relative_url }}" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+      <a href="{{ other_href | relative_url }}" lang="zh-Hans" hreflang="zh-Hans">中文</a>
     {%- endif %}
   </div>
 </nav>
