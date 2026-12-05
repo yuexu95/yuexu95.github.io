@@ -33,7 +33,7 @@ navbar_social: true
   </div>
   <iframe
     class="tool-embed"
-    src="https://yuexu95-formulation.hf.space"
+    src="https://yuexu95-formulation.hf.space/?__theme=dark"
     title="LNP Formulation Calculator"
     allow="accelerometer; camera; microphone"
   ></iframe>

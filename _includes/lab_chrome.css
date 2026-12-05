@@ -17,7 +17,7 @@
 .langswitch span{background:#EDEFF2;color:#15171A;font-weight:600}
 .langswitch a{color:#A3A8B0}
 .langswitch a:hover{color:#EDEFF2}
-.labfoot{padding:28px 8px 0;font-family:Inter,'Noto Sans SC',system-ui,sans-serif;font-size:14px;line-height:1.6;color:#A3A8B0}
+.labfoot{padding:28px 0 0;font-family:Inter,'Noto Sans SC',system-ui,sans-serif;font-size:14px;line-height:1.6;color:#A3A8B0}
 .labfoot p{margin:0}
 .labfoot .labfoot-date{margin-top:6px;color:#7A7F88}
 .labfoot a{color:#EDEFF2;text-decoration:underline;text-decoration-color:#084E86;text-underline-offset:3px}
@@ -45,4 +45,15 @@
   .labnav .langswitch>*{padding:6px 14px}
 }
 @media (prefers-reduced-motion:reduce){.labnav .mainnav,.labnav.nav-open .mainnav{transition:none}}
+
+/* Inner-page section titles match the home page's labels: small grey text after the three-dot mark. */
+html body h2.sec-title,html body .resource-header h2,html body .pub-main-title,html body .research-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 22px;padding:0;border:0;font-family:Inter,'Noto Sans SC',system-ui,sans-serif;font-size:14px;font-weight:500;line-height:1.6;letter-spacing:normal;text-transform:none;color:#A3A8B0}
+html body h2.sec-title::before,html body .resource-header h2::before,html body .pub-main-title::before,html body .research-eyebrow::before{content:"";flex:none;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Ccircle cx='3.5' cy='3.5' r='3' fill='%233D9BE9'/%3E%3Ccircle cx='10.5' cy='3.5' r='3' fill='%23084E86'/%3E%3Ccircle cx='3.5' cy='10.5' r='3' fill='%230A6FC2'/%3E%3C/svg%3E") no-repeat}
+html body .research-eyebrow i{display:none}
+html body .resource-header h2{margin-bottom:8px}
+/* Publication links: small pills on the journal's line. */
+.publications .periodical{display:inline}
+html body .post .publications ol.bibliography li div .links{display:inline-flex;flex-wrap:nowrap;gap:6px;margin:0 0 0 8px;vertical-align:1px}
+html body .post .publications ol.bibliography li div .links a.btn{margin:0;padding:0 9px;min-height:0;height:auto;border:1px solid rgba(143,203,245,.45);border-radius:999px;font-size:12px;line-height:20px;text-transform:none;color:#8FCBF5;background:none}
+html body .post .publications ol.bibliography li div .links a.btn:hover{background:rgba(61,155,233,.15);color:#EDEFF2}
 {% endraw %}

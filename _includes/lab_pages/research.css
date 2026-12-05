@@ -12,15 +12,6 @@
   padding: 2rem 2.2rem;
   margin: 1rem 0 2.5rem;
 }
-.research-hero::after {
-  content: "";
-  position: absolute;
-  right: -70px; top: -70px;
-  width: 240px; height: 240px;
-  border-radius: 50%;
-  background: rgba(61,155,233,0.08);
-  pointer-events: none;
-}
 .research-eyebrow {
   display: inline-flex;
   align-items: center;

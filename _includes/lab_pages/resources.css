@@ -61,9 +61,12 @@
 }
 .tool-card-header a:hover { background: rgba(61,155,233,0.15); }
 .tool-embed {
-  width: 100%;
+  box-sizing: border-box;
+  width: calc(100% - 28px);
   height: 700px;
-  border: none;
+  margin: 0 14px 14px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px;
   display: block;
 }
 
@@ -104,4 +107,5 @@
 }
 
 /* a dark ground while an embedded tool loads */
-.tool-card iframe { background: #1E2127; }
+.tool-card iframe { background: #15171A; }
+@media (max-width: 600px) { .tool-embed { width: calc(100% - 16px); margin: 0 8px 8px; border-radius: 10px; } }
