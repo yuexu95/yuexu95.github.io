@@ -101,14 +101,17 @@ a:focus-visible{outline:2px solid #3D9BE9;outline-offset:3px;border-radius:4px}
 /* First click picks a cover (it grows and lifts above the stack); a second click on it opens the article. */
 .covers a{position:relative}
 .covers a.is-picked{z-index:5}
-.covers a.is-picked img,.covers a.is-picked:hover img{transform:translateY(-22px) scale(1.75);transform-origin:50% 100%;box-shadow:0 0 0 2px #F2CF4E,0 26px 44px -12px rgba(0,0,0,.85)}
-.covers .cover-hint{position:absolute;left:50%;bottom:249px;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;border-radius:999px;background:#F2CF4E;color:#15171A;font-size:12px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .25s}
-.covers a.is-picked .cover-hint{opacity:1}
+.covers.has-pick img{transition:transform .55s cubic-bezier(.34,1.45,.5,1),box-shadow .4s,filter .35s}
+.covers.has-pick a:not(.is-picked) img{filter:brightness(.5) saturate(.7);transform:scale(.94)}
+.covers a.is-picked img,.covers a.is-picked:hover img{transform:translateY(-22px) scale(1.75);transform-origin:50% 100%;filter:none;box-shadow:0 0 0 2px #F2CF4E,0 26px 44px -12px rgba(0,0,0,.85)}
+.covers img{transform-origin:50% 100%}
+.covers .cover-hint{position:absolute;left:50%;bottom:249px;transform:translate(-50%,8px) scale(.9);white-space:nowrap;padding:3px 10px;border-radius:999px;background:#F2CF4E;color:#15171A;font-size:12px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s}
+.covers a.is-picked .cover-hint{opacity:1;transform:translate(-50%,0) scale(1);transition:opacity .3s .25s,transform .45s .25s cubic-bezier(.34,1.56,.64,1)}
 
 @media(prefers-reduced-motion:reduce){
   #top h1 .rv,.en1,.en2,.en3,.en4,#top figure,#platform,#recognition,#news,#papers,#people,#join,.flow,.lnp-shell,.lnp-core,.micelle,.covers a,.cta:hover::after{animation:none}
   .plate-fig:hover .wells circle,.plate-fig:hover .hit,.plate-fig:focus-within .wells circle,.plate-fig:focus-within .hit,.hit-ring,.packet,.lnp-glow{animation:none}
-  #platform li,.pub,#news li,#people>div>div,#people img,.covers a,.covers img,.cta,.ico{transition:none}
+  #platform li,.pub,#news li,#people>div>div,#people img,.covers a,.covers img,.covers.has-pick img,.covers .cover-hint,.covers a.is-picked .cover-hint,.cta,.ico{transition:none}
 }
 @media (max-width:860px){.g{grid-template-columns:minmax(0,1fr)!important}.g>*{grid-column:auto!important}.hide-s{display:none!important}}
 

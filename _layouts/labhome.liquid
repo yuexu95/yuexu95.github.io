@@ -55,6 +55,7 @@
         var zh = document.documentElement.lang.indexOf('zh') === 0;
         var links = box.querySelectorAll('a');
         function pick(a) {
+          box.classList.toggle('has-pick', !!a);
           links.forEach(function (l) {
             l.classList.toggle('is-picked', l === a);
           });
