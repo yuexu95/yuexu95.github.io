@@ -468,7 +468,7 @@ a.news-card:hover .news-card-title { color: var(--global-accent-color); }
   <div class="hero-content">
     <span class="hero-eyebrow"><i class="ti ti-sparkles" aria-hidden="true"></i>Nucleic acid delivery · AI for science</span>
     <h1 class="hero-title" id="hero-title">Xu Lab</h1>
-    <p class="hero-mission">AI-guided lipid nanoparticles for <em>pediatric precision medicine</em>.</p>
+    <p class="hero-mission">AI-designed lipid nanoparticles for <em>pediatric cancer therapy</em>.</p>
     <p class="hero-tagline">
       We engineer AI-driven platforms and ionizable lipid nanoparticles to turn nucleic acid delivery into precise medicines for pediatric cancer and genetic diseases.
     </p>
