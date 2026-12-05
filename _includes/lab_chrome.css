@@ -23,6 +23,21 @@
 .labfoot a{color:#EDEFF2;text-decoration:underline;text-decoration-color:#084E86;text-underline-offset:3px}
 .labfoot a:hover{color:#8FCBF5}
 @media (prefers-reduced-motion:reduce){.labnav .mainnav a,.labnav .mainnav a::after{transition:none}}
-@media (max-width:860px){.labnav{flex-wrap:wrap;column-gap:8px;row-gap:6px}.labnav .mainnav{order:1;flex:1 1 0;min-width:0;font-size:clamp(9px,2.5vw,17px);gap:clamp(4px,1.3vw,16px);flex-wrap:nowrap;white-space:nowrap}.labnav .langswitch{order:2;flex:none;font-size:clamp(10px,2.6vw,14px);padding:2px}.labnav .langswitch>*{padding:2px 7px}.labnav a.labnav-home{order:3;flex-basis:100%;font-size:17px;margin-right:0}}
+.navtoggle,.navclose,.navscrim{display:none}
+@media (max-width:860px){
+  .labnav{flex-wrap:nowrap;gap:10px;padding:2px 0 14px}
+  .navtoggle,.navclose{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-10px;padding:0;border:0;border-radius:10px;background:none;color:#EDEFF2;cursor:pointer}
+  .navtoggle:hover,.navclose:hover{background:#1E2127}
+  .navtoggle:focus-visible,.navclose:focus-visible{outline:2px solid #3D9BE9;outline-offset:2px}
+  .labnav a.labnav-home{font-size:19px;margin-right:0}
+  .labnav .mainnav{box-sizing:border-box;position:fixed;z-index:60;top:0;left:0;bottom:0;width:min(82vw,320px);flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;padding:12px 22px 24px;overflow-y:auto;background:#1E2127;box-shadow:12px 0 40px rgba(0,0,0,.45);font-size:21px;transform:translateX(-102%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.7,.3,1),visibility 0s linear .3s}
+  .labnav.nav-open .mainnav{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+  .labnav .mainnav .navclose{margin:0 0 14px -10px}
+  .labnav .mainnav a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .labnav .mainnav a::after{left:0;right:auto;width:28px;bottom:8px}
+  .navscrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(10,11,13,.6)}
+  .navscrim[hidden]{display:none}
+  .labnav .langswitch>*{padding:6px 14px}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){.labnav .mainnav,.labnav.nav-open .mainnav{transition:none}}
 {% endraw %}
-@media (max-width:340px){.labnav .mainnav{flex-basis:100%;flex-wrap:wrap;row-gap:4px}}
