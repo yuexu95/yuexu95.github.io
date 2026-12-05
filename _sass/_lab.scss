@@ -54,12 +54,21 @@ body {
   color: $lab-ink;
   background-image: radial-gradient(circle, #212429 5.5px, transparent 6px);
   background-size: 24px 24px;
-  padding: 20px max(4vw, 12px) 40px;
+  padding: 20px clamp(12px, 4vw, 69px) 40px;
 }
 
-// the page column runs full-bleed, with the same 4% margins as the home page
+// the page fills a 16-inch MacBook Pro (1728 px wide, 4% margins) and is
+// centred on anything wider, the same as the home page
+.labhead,
+#main-content.container,
+.labfoot {
+  max-width: 1590px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// the page column has no padding of its own: the body carries the margins
 #main-content.container {
-  max-width: none;
   padding-left: 0;
   padding-right: 0;
 }
