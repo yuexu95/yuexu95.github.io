@@ -36,10 +36,10 @@ a:focus-visible{outline:2px solid #3D9BE9;outline-offset:3px;border-radius:4px}
 @keyframes lnpdrift{to{transform:rotate(-360deg)}}
 @keyframes lnpbreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.016)}}
 @keyframes flowdash{to{stroke-dashoffset:-44}}
-.wells circle,.hit,.hit-ring,.packet,.lnp-shell,.lnp-core,.lnp-glow{transform-box:fill-box;transform-origin:center}
+.wells circle,.hit,.hit-ring,.packet,.lnp-shell,.lnp-core,.micelle,.lnp-glow{transform-box:fill-box;transform-origin:center}
 .packet{opacity:0}
 .lnp-shell{animation:lnpbreathe 8s ease-in-out infinite}
-.lnp-core{animation:lnpdrift 80s linear infinite}
+.micelle{animation:lnpdrift 80s linear infinite}
 .flow{animation:flowdash 2.6s linear infinite}
 .plate-fig:hover .wells circle,.plate-fig:focus-within .wells circle{animation:wellpop 2.8s ease-in-out infinite}
 .plate-fig:hover .hit,.plate-fig:focus-within .hit{animation:hitflash 2.8s ease-in-out infinite}
@@ -98,7 +98,7 @@ a:focus-visible{outline:2px solid #3D9BE9;outline-offset:3px;border-radius:4px}
 .covers a:focus-visible{outline:none}
 
 @media(prefers-reduced-motion:reduce){
-  #top h1 .rv,.en1,.en2,.en3,.en4,#top figure,#platform,#recognition,#news,#papers,#people,#join,.flow,.lnp-shell,.lnp-core,.covers a,.cta:hover::after{animation:none}
+  #top h1 .rv,.en1,.en2,.en3,.en4,#top figure,#platform,#recognition,#news,#papers,#people,#join,.flow,.lnp-shell,.lnp-core,.micelle,.covers a,.cta:hover::after{animation:none}
   .plate-fig:hover .wells circle,.plate-fig:hover .hit,.plate-fig:focus-within .wells circle,.plate-fig:focus-within .hit,.hit-ring,.packet,.lnp-glow{animation:none}
   #platform li,.pub,#news li,#people>div>div,#people img,.covers a,.covers img,.cta,.ico{transition:none}
 }
