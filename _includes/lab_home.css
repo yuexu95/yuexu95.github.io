@@ -135,7 +135,14 @@ body{margin:0;background-color:#15171A;background-image:radial-gradient(circle,#
   #top{position:relative}
   #top>div.cmcorner{position:absolute;top:35px;right:22px;align-items:flex-end!important}
   .cmcorner .cmlogo{width:min(150px,36vw)!important}
-  .statement{margin:4px 0 0!important;text-align:left}
+  .statement{margin:4px 0 0!important;text-align:left;font-size:17px}
+  #top .en1{font-size:13px!important}
+  /* phones: the figure is split into two stacked crops (set up in labhome.liquid) so plate and LNP can each fill the width */
+  .plate-fig{margin:0 -8px!important}
+  .fig-plate .lnp-zone,.fig-plate .flow,.fig-plate .packet,.fig-lnp .plate,.fig-lnp .flow,.fig-lnp .packet{display:none}
+  .plate-fig svg.fig-plate,.plate-fig svg.fig-lnp{overflow:hidden!important;max-height:none!important}
+  .plate-fig svg.fig-lnp{width:86%;margin:-4px auto 0}
+  .plate-fig figcaption{font-size:12px!important}
 }
 
 /* screen reader text (bootstrap is not loaded on the home page) */
