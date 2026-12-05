@@ -186,7 +186,8 @@ body{margin:0;background-color:#15171A;background-image:radial-gradient(circle,#
 #recognition li{transition:transform .3s cubic-bezier(.2,.7,.3,1),color .25s}
 #recognition li>span:first-child{display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.3,1),color .25s}
 #recognition li:hover{transform:translateX(5px)}
-#recognition li:hover>span:first-child{color:#F2CF4E!important;transform:rotate(45deg) scale(1.15)}
+#recognition li{gap:14px!important}
+#recognition li:hover>span:first-child{color:#F2CF4E!important;transform:rotate(45deg) scale(.9)}
 
 @media(prefers-reduced-motion:reduce){
   .lnp-halo{animation:none;opacity:0}
