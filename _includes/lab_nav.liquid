@@ -1,0 +1,43 @@
+{%- comment -%}
+  The site-wide navigation, shared by the home page and every inner page.
+  include.lang: 'en' (default) or 'zh'. include.home: true on the two home pages, which carry the lab's name in their own hero.
+{%- endcomment -%}
+{%- assign zh = false -%}
+{%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
+{%- capture here -%}{{ page.url }}{%- endcapture -%}
+<nav class="labnav" aria-label="{% if zh %}主导航{% else %}Main{% endif %}">
+  <div class="mainnav">
+    {%- unless include.home %}
+      <a class="labnav-home" href="{{ '/' | relative_url }}">Xu Lab</a>
+    {%- endunless %}
+    {%- assign items = 'research|publications|members|news|resources|join' | split: '|' -%}
+    {%- if zh -%}
+      {%- assign labels = '平台|论文|成员|动态|资源|合作与加入' | split: '|' -%}
+    {%- else -%}
+      {%- assign labels = 'Platform|Publications|People|News|Resources|Join us' | split: '|' -%}
+    {%- endif -%}
+    {%- for item in items -%}
+      {%- capture href -%}/{{ item }}/{%- endcapture -%}
+      <a
+        href="{{ href | relative_url }}"
+        {% if item == 'join' %}
+          class="labnav-cta"
+        {% endif %}
+        {% if here contains href %}
+          aria-current="page"
+        {% endif %}
+      >
+        {{- labels[forloop.index0] -}}
+      </a>
+    {%- endfor %}
+  </div>
+  <div class="langswitch">
+    {%- if zh %}
+      <a href="{{ '/' | relative_url }}" lang="en" hreflang="en">EN</a>
+      <span aria-current="true">中文</span>
+    {%- else %}
+      <span aria-current="true">EN</span>
+      <a href="{{ '/zh/' | relative_url }}" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+    {%- endif %}
+  </div>
+</nav>

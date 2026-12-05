@@ -32,26 +32,23 @@ a:focus-visible{outline:2px solid #3D9BE9;outline-offset:3px;border-radius:4px}
 @keyframes wellpop{0%,100%{transform:scale(1)}42%{transform:scale(1.28)}}
 @keyframes hitflash{0%,100%{transform:scale(1)}42%{transform:scale(1.42)}}
 @keyframes ringpulse{0%{transform:scale(1);opacity:1}40%{transform:scale(1.62);opacity:0}41%{transform:scale(.9);opacity:0}52%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes packet{0%{opacity:0;transform:translate(0,0)}8%{opacity:1;transform:translate(0,0)}46%{opacity:1;transform:translate(259px,8px)}56%,100%{opacity:0;transform:translate(259px,8px)}}
-@keyframes lnpbloom{0%,100%{opacity:.78;transform:scale(1)}30%{opacity:1;transform:scale(1.05)}}
+@keyframes packet{0%{opacity:0;transform:translate(0,0)}8%{opacity:1;transform:translate(0,0)}46%{opacity:1;transform:translate(171px,10px)}56%,100%{opacity:0;transform:translate(171px,10px)}}
 @keyframes lnpdrift{to{transform:rotate(-360deg)}}
 @keyframes lnpbreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.016)}}
 @keyframes flowdash{to{stroke-dashoffset:-44}}
-.wells circle,.hit,.hit-ring,.packet,.lnp-shell,.lnp-core,.lnp-glow{transform-box:fill-box;transform-origin:center}
+.wells circle,.hit,.hit-ring,.packet,.lnp-shell,.lnp-core,.micelle,.lnp-glow{transform-box:fill-box;transform-origin:center}
 .packet{opacity:0}
 .lnp-shell{animation:lnpbreathe 8s ease-in-out infinite}
-.lnp-core{animation:lnpdrift 80s linear infinite}
+.micelle{animation:lnpdrift 80s linear infinite}
 .flow{animation:flowdash 2.6s linear infinite}
 .plate-fig:hover .wells circle,.plate-fig:focus-within .wells circle{animation:wellpop 2.8s ease-in-out infinite}
-.plate-fig:hover .hit,.plate-fig:focus-within .hit{animation:hitflash 2.8s ease-in-out infinite 1.73s}
-.plate-fig:hover .hit-ring,.plate-fig:focus-within .hit-ring{animation:ringpulse 2.8s cubic-bezier(.2,.7,.3,1) infinite 1.73s}
-.plate-fig:hover .packet,.plate-fig:focus-within .packet{animation:packet 2.8s cubic-bezier(.3,0,.5,1) infinite 1.95s;filter:drop-shadow(0 0 5px rgba(242,207,78,.9))}
-.plate-fig:hover .lnp-glow,.plate-fig:focus-within .lnp-glow{animation:lnpbloom 2.8s ease-in-out infinite 2.3s}
+.plate-fig:hover .hit,.plate-fig:focus-within .hit{animation:hitflash 2.8s ease-in-out infinite}
+/* the gold ring, the travelling pulse and the particle glow run on their own; only the wells wait for the pointer */
+.hit-ring{animation:ringpulse 2.8s cubic-bezier(.2,.7,.3,1) infinite 1.2s}
+.packet{animation:packet 2.8s cubic-bezier(.3,0,.5,1) infinite 1.42s;filter:drop-shadow(0 0 5px rgba(242,207,78,.9))}
+.lnp-glow{animation:lnpbloom 2.8s ease-in-out infinite 1.77s}
 
 /* ---- hover: every move says what it selects ---- */
-nav .mainnav a{position:relative;transition:color .25s}
-nav .mainnav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:#3D9BE9;transform:scaleX(0);transform-origin:left;transition:transform .32s cubic-bezier(.2,.7,.3,1)}
-nav .mainnav a:hover::after,nav .mainnav a:focus-visible::after{transform:scaleX(1)}
 .ico{border-radius:8px;transition:color .25s,transform .25s cubic-bezier(.2,.7,.3,1)}
 .ico:hover{color:#8FCBF5;transform:translateY(-3px)}
 #platform li{position:relative;transition:transform .3s cubic-bezier(.2,.7,.3,1)}
@@ -79,41 +76,86 @@ nav .mainnav a:hover::after,nav .mainnav a:focus-visible::after{transform:scaleX
 
 /* ---- the cover stack: dealt in, fans out in 3D on hover ---- */
 .covers{display:flex;padding:16px 0 4px;perspective:900px}
-.covers img{width:94px;height:125px;object-fit:cover;border-radius:6px;background:#fff;box-shadow:0 6px 18px -6px rgba(0,0,0,.65);margin-left:-36px;transform:rotate(-4deg);transition:transform .45s cubic-bezier(.2,.7,.3,1),margin-left .45s cubic-bezier(.2,.7,.3,1),box-shadow .45s;animation:deal .7s cubic-bezier(.16,1,.3,1) backwards}
-.covers img:first-child{margin-left:0}
-.covers img:nth-child(2n){transform:rotate(3deg)}
-.covers img:nth-child(2){animation-delay:.80s}.covers img:nth-child(3){animation-delay:.88s}.covers img:nth-child(4){animation-delay:.96s}.covers img:nth-child(5){animation-delay:1.04s}.covers img:nth-child(6){animation-delay:1.12s}
-.covers img:nth-child(1){animation-delay:.72s}
+.covers a{display:block;flex:none;margin-left:-40px;transform:rotate(-4deg);border-radius:6px;transition:transform .45s cubic-bezier(.2,.7,.3,1),margin-left .45s cubic-bezier(.2,.7,.3,1);animation:deal .7s cubic-bezier(.16,1,.3,1) backwards}
+.covers img{display:block;width:94px;height:125px;object-fit:cover;border-radius:6px;background:#fff;box-shadow:0 6px 18px -6px rgba(0,0,0,.65);transition:box-shadow .45s,transform .3s cubic-bezier(.2,.7,.3,1)}
+.covers a:first-child{margin-left:0}
+.covers a:nth-child(2n){transform:rotate(3deg)}
+.covers a:nth-child(1){animation-delay:0.72s}.covers a:nth-child(2){animation-delay:0.80s}.covers a:nth-child(3){animation-delay:0.88s}.covers a:nth-child(4){animation-delay:0.96s}.covers a:nth-child(5){animation-delay:1.04s}.covers a:nth-child(6){animation-delay:1.12s}.covers a:nth-child(7){animation-delay:1.20s}.covers a:nth-child(8){animation-delay:1.28s}
 @keyframes deal{from{opacity:0;transform:translateX(-34px) rotate(-14deg)}}
-.covers:hover img,.covers:focus-within img{margin-left:-6px;box-shadow:0 14px 30px -10px rgba(0,0,0,.75)}
-.covers:hover img:nth-child(1){transform:rotateY(16deg) translateY(-4px)}
-.covers:hover img:nth-child(2){transform:rotateY(10deg) translateY(-7px)}
-.covers:hover img:nth-child(3){transform:rotateY(4deg) translateY(-10px)}
-.covers:hover img:nth-child(4){transform:rotateY(-4deg) translateY(-10px)}
-.covers:hover img:nth-child(5){transform:rotateY(-10deg) translateY(-7px)}
-.covers:hover img:nth-child(6){transform:rotateY(-16deg) translateY(-4px)}
+.covers:hover a,.covers:focus-within a{margin-left:-10px}
+.covers:hover a:first-child,.covers:focus-within a:first-child{margin-left:0}
+.covers:hover img,.covers:focus-within img{box-shadow:0 14px 30px -10px rgba(0,0,0,.75)}
+.covers:hover a:nth-child(1),.covers:focus-within a:nth-child(1){transform:rotateY(18deg) translateY(-3px)}
+.covers:hover a:nth-child(2),.covers:focus-within a:nth-child(2){transform:rotateY(13deg) translateY(-6px)}
+.covers:hover a:nth-child(3),.covers:focus-within a:nth-child(3){transform:rotateY(8deg) translateY(-9px)}
+.covers:hover a:nth-child(4),.covers:focus-within a:nth-child(4){transform:rotateY(3deg) translateY(-11px)}
+.covers:hover a:nth-child(5),.covers:focus-within a:nth-child(5){transform:rotateY(-3deg) translateY(-11px)}
+.covers:hover a:nth-child(6),.covers:focus-within a:nth-child(6){transform:rotateY(-8deg) translateY(-9px)}
+.covers:hover a:nth-child(7),.covers:focus-within a:nth-child(7){transform:rotateY(-13deg) translateY(-6px)}
+.covers:hover a:nth-child(8),.covers:focus-within a:nth-child(8){transform:rotateY(-18deg) translateY(-3px)}
+/* the cover under the pointer comes forward: it opens that paper */
+.covers a:hover img,.covers a:focus-visible img{transform:translateY(-8px) scale(1.06);box-shadow:0 0 0 2px #F2CF4E,0 18px 34px -10px rgba(0,0,0,.8)}
+.covers a:focus-visible{outline:none}
 
 @media(prefers-reduced-motion:reduce){
-  #top h1 .rv,.en1,.en2,.en3,.en4,#top figure,#platform,#recognition,#news,#papers,#people,#join,.flow,.lnp-shell,.lnp-core,.covers img,.cta:hover::after{animation:none}
-  .plate-fig:hover .wells circle,.plate-fig:hover .hit,.plate-fig:hover .hit-ring,.plate-fig:hover .packet,.plate-fig:hover .lnp-glow,.plate-fig:focus-within .wells circle,.plate-fig:focus-within .hit,.plate-fig:focus-within .hit-ring,.plate-fig:focus-within .packet,.plate-fig:focus-within .lnp-glow{animation:none}
-  #platform li,.pub,#news li,#people>div>div,#people img,.covers img,.cta,.ico{transition:none}
+  #top h1 .rv,.en1,.en2,.en3,.en4,#top figure,#platform,#recognition,#news,#papers,#people,#join,.flow,.lnp-shell,.lnp-core,.micelle,.covers a,.cta:hover::after{animation:none}
+  .plate-fig:hover .wells circle,.plate-fig:hover .hit,.plate-fig:focus-within .wells circle,.plate-fig:focus-within .hit,.hit-ring,.packet,.lnp-glow{animation:none}
+  #platform li,.pub,#news li,#people>div>div,#people img,.covers a,.covers img,.cta,.ico{transition:none}
 }
 @media (max-width:860px){.g{grid-template-columns:minmax(0,1fr)!important}.g>*{grid-column:auto!important}.hide-s{display:none!important}}
 
 /* ---- page shell, replacing the mockup's two wrapper divs ---- */
 html,body{background:#15171A}
-.labpage{font-family:Inter,'Noto Sans SC',system-ui,sans-serif;color:#EDEFF2;font-size:16px;line-height:1.6;background-color:#15171A;background-image:radial-gradient(circle,#212429 5.5px,transparent 6px);background-size:24px 24px;padding:20px max(4vw,12px) 40px;min-height:100vh;box-sizing:border-box}
+.labpage{font-family:Inter,'Noto Sans SC',system-ui,sans-serif;color:#EDEFF2;font-size:16px;line-height:1.6;padding:20px clamp(12px,4vw,69px) 40px;min-height:100vh;box-sizing:border-box}
+body{margin:0;background-color:#15171A;background-image:radial-gradient(circle,#212429 5.5px,transparent 6px);background-size:24px 24px}
 .skip-link{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .skip-link:focus{position:fixed;top:0;left:0;width:auto;height:auto;clip:auto;clip-path:none;z-index:50;padding:10px 16px;border-radius:0 0 10px 0;background:#EDEFF2;color:#15171A;font-family:Inter,'Noto Sans SC',system-ui,sans-serif;font-weight:600;text-decoration:none}
-.langswitch a:hover{color:#EDEFF2}
 @media (max-width:860px){
-  .mainnav{font-size:17px!important;gap:16px!important}
   .tile{padding:22px!important}
   #top{padding:24px 22px!important}
   #top>div:nth-child(2){align-items:flex-start!important}
   #papers .g{gap:0!important}
   .cmlogo{height:auto!important;width:min(280px,72vw)!important}
-  .covers img{width:72px!important;height:96px!important;margin-left:-28px!important}
+  .covers img{width:62px!important;height:83px!important}
+  .covers a{margin-left:-28px!important}
+  .covers a:first-child{margin-left:0!important}
   #top>div:nth-child(2){gap:14px!important}
+}
+
+/* screen reader text (bootstrap is not loaded on the home page) */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* the page fills a 16-inch MacBook Pro (1728 px) and is centred on wider screens */
+.labpage{max-width:1728px;margin:0 auto}
+
+/* ---- LNP: a fluorescent halo that never stops, two sonar rings out of phase ---- */
+@keyframes halo{0%{transform:scale(.96);opacity:0}14%{opacity:.8}100%{transform:scale(1.16);opacity:0}}
+.lnp-halo{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 6px rgba(61,155,233,.95));animation:halo 3.6s cubic-bezier(.2,.7,.3,1) infinite}
+.lnp-halo2{animation-delay:1.8s}
+@keyframes lnpbloom{0%,100%{opacity:.7;transform:scale(1)}30%{opacity:1;transform:scale(1.07)}}
+
+/* ---- LNP: point at it and the five parts are named ---- */
+.lnp-zone{cursor:default}
+.lnp-labels{pointer-events:none}
+.callout path{fill:none;stroke:#EDEFF2;stroke-width:1.4;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .2s ease-in}
+.callout circle{fill:#EDEFF2;stroke:none;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:opacity .15s,transform .15s}
+.callout text{fill:#EDEFF2;font-size:20px;font-weight:600;letter-spacing:.01em;opacity:0;transform:translateX(-10px);transition:opacity .15s,transform .15s;paint-order:stroke;stroke:#1E2127;stroke-width:4px}
+.c-ion circle,.c-help circle,.c-peghead circle{stroke:transparent;stroke-width:7}
+.c-peg path{pointer-events:stroke}
+.c-ion circle,.c-help circle,.c-peghead circle,.c-chol polygon{transform-box:fill-box;transform-origin:center;transition:transform .2s cubic-bezier(.2,.7,.3,1)}
+.c-ion circle:hover,.c-help circle:hover,.c-peghead circle:hover,.c-chol polygon:hover{transform:scale(1.45)}
+.lnp-zone:has(.c-peg:hover,.c-peghead:hover) .callout-peg path,.lnp-zone:has(.c-help:hover) .callout-help path,.lnp-zone:has(.c-gene-hit:hover,.c-gene:hover) .callout-gene path,.lnp-zone:has(.c-chol:hover) .callout-chol path,.lnp-zone:has(.c-ion:hover) .callout-ion path,.plate-fig:focus-within .callout path{stroke-dashoffset:0;transition:stroke-dashoffset .35s cubic-bezier(.2,.7,.3,1)}
+.lnp-zone:has(.c-peg:hover,.c-peghead:hover) .callout-peg circle,.lnp-zone:has(.c-help:hover) .callout-help circle,.lnp-zone:has(.c-gene-hit:hover,.c-gene:hover) .callout-gene circle,.lnp-zone:has(.c-chol:hover) .callout-chol circle,.lnp-zone:has(.c-ion:hover) .callout-ion circle,.plate-fig:focus-within .callout circle{opacity:1;transform:scale(1);transition:opacity .2s .2s,transform .3s cubic-bezier(.2,.7,.3,1) .2s}
+.lnp-zone:has(.c-peg:hover,.c-peghead:hover) .callout-peg text,.lnp-zone:has(.c-help:hover) .callout-help text,.lnp-zone:has(.c-gene-hit:hover,.c-gene:hover) .callout-gene text,.lnp-zone:has(.c-chol:hover) .callout-chol text,.lnp-zone:has(.c-ion:hover) .callout-ion text,.plate-fig:focus-within .callout text{opacity:1;transform:translateX(0);transition:opacity .25s .25s,transform .35s cubic-bezier(.2,.7,.3,1) .25s}
+.lnp-zone:hover .lnp-glow{opacity:1}
+
+/* ---- Funding and recognition: each line answers the pointer ---- */
+#recognition li{transition:transform .3s cubic-bezier(.2,.7,.3,1),color .25s}
+#recognition li>span{display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.3,1),color .25s}
+#recognition li:hover{transform:translateX(5px)}
+#recognition li:hover>span{color:#F2CF4E!important;transform:rotate(45deg) scale(1.15)}
+
+@media(prefers-reduced-motion:reduce){
+  .lnp-halo{animation:none;opacity:0}
+  .callout path,.callout circle,.callout text,.c-ion circle,.c-help circle,.c-peghead circle,.c-chol polygon,#recognition li,#recognition li>span{transition:none!important}
 }
 {% endraw %}

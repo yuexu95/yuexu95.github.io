@@ -32,7 +32,7 @@ _styles: >
   line-height: 1;
   margin: 0;
   padding-bottom: 0.45rem;
-  border-bottom: 3px solid #4da6ff;
+  border-bottom: 3px solid #3D9BE9;
   display: inline-block;
 }
 .pub-desc {
@@ -68,6 +68,27 @@ _styles: >
 }
 .publications ol.bibliography + h2.bibliography + ol.bibliography {
   margin-top: 0;
+}
+
+/* the list sits in one tile, and the year filter matches the dark page */
+.post .publications {
+  background: #1E2127;
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 12px 32px -14px rgba(0,0,0,.6);
+  padding: 12px 32px 20px;
+}
+#year-filter {
+  background: #1E2127;
+  color: #EDEFF2;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+}
+#year-filter:focus-visible { outline: 2px solid #3D9BE9; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .post .publications { padding: 8px 18px 14px; }
 }
 </style>
 

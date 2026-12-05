@@ -13,8 +13,9 @@ navbar_social: true
 .post > article { margin-top: 0 !important; padding-top: 0 !important; }
 
 .join-hero {
-  background: linear-gradient(135deg, #0a2a4a 0%, #154360 100%);
-  color: #fff;
+  background: #1E2127;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 12px 32px -14px rgba(0,0,0,.6);
+  color: #EDEFF2;
   border-radius: 12px;
   padding: 2.5rem 2rem;
   margin-bottom: 3rem;
@@ -23,11 +24,11 @@ navbar_social: true
 .join-hero h2 {
   font-size: 1.9rem;
   font-weight: 800;
-  color: #fff;
+  color: #EDEFF2;
   margin-bottom: 0.8rem;
 }
 .join-hero p {
-  color: #a9cce3;
+  color: #8FCBF5;
   max-width: 680px;
   margin: 0 auto;
   font-size: 1rem;
@@ -51,13 +52,14 @@ navbar_social: true
 }
 .position-card {
   border: 1px solid var(--global-divider-color, #e0e0e0);
+  background: #1E2127;
   border-radius: 12px;
   overflow: hidden;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 .position-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 28px rgba(0,0,0,0.1);
+  box-shadow: 0 10px 28px rgba(0,0,0,.5);
 }
 .position-card-header {
   padding: 1.2rem 1.4rem 1rem;
@@ -71,7 +73,7 @@ navbar_social: true
 .position-card-header::-webkit-details-marker { display: none; }
 .position-card-header i {
   font-size: 1.6rem;
-  color: #4da6ff;
+  color: #3D9BE9;
 }
 .position-card-header h3 {
   font-size: 1.05rem;
@@ -109,7 +111,7 @@ navbar_social: true
   content: "▸";
   position: absolute;
   left: 0;
-  color: #4da6ff;
+  color: #3D9BE9;
   font-size: 0.75rem;
   top: 0.3rem;
 }
@@ -119,12 +121,13 @@ navbar_social: true
   font-weight: 700;
   margin-bottom: 1.2rem;
   padding-bottom: 0.4rem;
-  border-bottom: 3px solid #4da6ff;
+  border-bottom: 3px solid #3D9BE9;
   display: inline-block;
 }
 
 .contact-box {
   border: 1px solid var(--global-divider-color, #e0e0e0);
+  background: #1E2127;
   border-radius: 12px;
   padding: 1.8rem 2rem;
   margin-bottom: 2rem;
@@ -142,13 +145,13 @@ navbar_social: true
   font-size: 0.93rem;
   margin-bottom: 0.5rem;
 }
-.contact-row i { color: #4da6ff; font-size: 1rem; }
+.contact-row i { color: #3D9BE9; font-size: 1rem; }
 .contact-row a { color: var(--global-accent-color); text-decoration: none; }
 .contact-row a:hover { text-decoration: underline; }
 
 .note-box {
-  background: rgba(77,166,255,0.07);
-  border-left: 4px solid #4da6ff;
+  background: rgba(61,155,233,0.07);
+  border-left: 4px solid #3D9BE9;
   border-radius: 0 8px 8px 0;
   padding: 0.9rem 1.2rem;
   font-size: 0.88rem;
