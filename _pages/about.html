@@ -12,15 +12,7 @@ skip_text: "Skip to main content"
 
 <div class="labpage">
 
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 4px 18px; font-size: 15px">
-  <div class="mainnav" style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 25px">
-    <a href="{{ '/research/' | relative_url }}" style="text-decoration: none">Platform</a><a href="{{ '/publications/' | relative_url }}" style="text-decoration: none">Publications</a><a href="{{ '/members/' | relative_url }}" style="text-decoration: none">People</a><a href="{{ '/news/' | relative_url }}" style="text-decoration: none">News</a><a href="{{ '/join/' | relative_url }}" style="text-decoration: none; color: #8FCBF5; font-weight: 600">Join us</a>
-  </div>
-  <div style="display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: #1E2127; box-shadow: 0 0 0 1px rgba(255,255,255,.08)">
-    <span style="padding: 4px 12px; border-radius: 999px; background: #EDEFF2; color: #15171A; font-weight: 600">EN</span>
-    <a href="{{ '/zh/' | relative_url }}" style="padding: 4px 12px; border-radius: 999px; text-decoration: none; color: #A3A8B0">中文</a>
-  </div>
-</nav>
+{% include lab_nav.liquid lang='en' home=true %}
 
 <main class="g" id="main-content" tabindex="-1" style="display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 16px">
 
@@ -141,8 +133,5 @@ skip_text: "Skip to main content"
 
 </main>
 
-<footer style="padding: 28px 8px 0; font-size: 14px; color: #A3A8B0">
-  <p style="margin: 0">Children's Mercy Research Institute, 2401 Gillham Rd, Kansas City, MO 64108 · <a href="mailto:yxu@cmh.edu">yxu@cmh.edu</a></p>
-  <p style="margin: 6px 0 0; color: #7A7F88">Last updated {{ site.time | date: '%B %Y' }}</p>
-</footer>
+{% include lab_footer.liquid lang='en' %}
 </div>

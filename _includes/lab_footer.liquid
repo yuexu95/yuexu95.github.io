@@ -1,0 +1,10 @@
+{%- comment -%} The site-wide footer. include.lang: 'en' (default) or 'zh'. {%- endcomment -%}
+<footer class="labfoot" role="contentinfo">
+  {%- if include.lang == 'zh' %}
+    <p>Children's Mercy 研究所，2401 Gillham Rd, Kansas City, MO 64108 · <a href="mailto:yxu@cmh.edu">yxu@cmh.edu</a></p>
+    <p class="labfoot-date">最后更新：{{ site.time | date: '%Y 年 %-m 月' }}</p>
+  {%- else %}
+    <p>Children's Mercy Research Institute, 2401 Gillham Rd, Kansas City, MO 64108 · <a href="mailto:yxu@cmh.edu">yxu@cmh.edu</a></p>
+    <p class="labfoot-date">Last updated {{ site.time | date: '%B %Y' }}</p>
+  {%- endif %}
+</footer>

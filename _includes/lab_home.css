@@ -49,9 +49,6 @@ a:focus-visible{outline:2px solid #3D9BE9;outline-offset:3px;border-radius:4px}
 .plate-fig:hover .lnp-glow,.plate-fig:focus-within .lnp-glow{animation:lnpbloom 2.8s ease-in-out infinite 2.3s}
 
 /* ---- hover: every move says what it selects ---- */
-nav .mainnav a{position:relative;transition:color .25s}
-nav .mainnav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:#3D9BE9;transform:scaleX(0);transform-origin:left;transition:transform .32s cubic-bezier(.2,.7,.3,1)}
-nav .mainnav a:hover::after,nav .mainnav a:focus-visible::after{transform:scaleX(1)}
 .ico{border-radius:8px;transition:color .25s,transform .25s cubic-bezier(.2,.7,.3,1)}
 .ico:hover{color:#8FCBF5;transform:translateY(-3px)}
 #platform li{position:relative;transition:transform .3s cubic-bezier(.2,.7,.3,1)}
@@ -105,9 +102,7 @@ html,body{background:#15171A}
 .labpage{font-family:Inter,'Noto Sans SC',system-ui,sans-serif;color:#EDEFF2;font-size:16px;line-height:1.6;background-color:#15171A;background-image:radial-gradient(circle,#212429 5.5px,transparent 6px);background-size:24px 24px;padding:20px max(4vw,12px) 40px;min-height:100vh;box-sizing:border-box}
 .skip-link{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .skip-link:focus{position:fixed;top:0;left:0;width:auto;height:auto;clip:auto;clip-path:none;z-index:50;padding:10px 16px;border-radius:0 0 10px 0;background:#EDEFF2;color:#15171A;font-family:Inter,'Noto Sans SC',system-ui,sans-serif;font-weight:600;text-decoration:none}
-.langswitch a:hover{color:#EDEFF2}
 @media (max-width:860px){
-  .mainnav{font-size:17px!important;gap:16px!important}
   .tile{padding:22px!important}
   #top{padding:24px 22px!important}
   #top>div:nth-child(2){align-items:flex-start!important}

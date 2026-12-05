@@ -13,6 +13,16 @@
       <meta http-equiv="refresh" content="3; url={{ redirect }}">
     {% endif %}
     {% include head.liquid %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+    >
+    <meta name="theme-color" content="#15171A">
+    <style>
+      {% include lab_chrome.css %}
+    </style>
   </head>
 
   <!-- Body -->
@@ -21,7 +31,7 @@
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- Header -->
-    {% include header.liquid %}
+    <header class="labhead">{% include lab_nav.liquid lang='en' %}</header>
 
     <!-- Content -->
     <div id="main-content" tabindex="-1" class="container {% if page.no_top_margin %}mt-0{% else %}mt-5{% endif %}" role="main">
@@ -51,7 +61,7 @@
     </div>
 
     <!-- Footer -->
-    {% include footer.liquid %}
+    {% include lab_footer.liquid lang='en' %}
 
     <!-- JavaScripts -->
     {% include scripts.liquid %}

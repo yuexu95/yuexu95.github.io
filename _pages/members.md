@@ -13,8 +13,9 @@ navbar_social: true
 .post > article { margin-top: 0 !important; padding-top: 0 !important; }
 
 .members-hero {
-  background: linear-gradient(135deg, #0a2a4a 0%, #154360 100%);
-  color: #fff;
+  background: #1E2127;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 12px 32px -14px rgba(0,0,0,.6);
+  color: #EDEFF2;
   border-radius: 12px;
   padding: 2rem 2rem 1.8rem;
   margin-bottom: 3rem;
@@ -23,11 +24,11 @@ navbar_social: true
 .members-hero h2 {
   font-size: 1.7rem;
   font-weight: 800;
-  color: #fff;
+  color: #EDEFF2;
   margin-bottom: 0.4rem;
 }
 .members-hero p {
-  color: #a9cce3;
+  color: #8FCBF5;
   font-size: 0.95rem;
   margin: 0;
 }
@@ -37,7 +38,7 @@ navbar_social: true
   font-weight: 700;
   margin-bottom: 1.6rem;
   padding-bottom: 0.4rem;
-  border-bottom: 3px solid #4da6ff;
+  border-bottom: 3px solid #3D9BE9;
   display: inline-block;
 }
 
@@ -57,13 +58,14 @@ navbar_social: true
   width: 100%;
   min-height: 0;
   border: 1px solid var(--global-divider-color, #e0e0e0);
+  background: #1E2127;
   border-radius: 16px;
   padding: 1.4rem;
   box-shadow: 0 2px 10px rgba(0,0,0,0.04);
   transition: box-shadow 0.25s ease;
   overflow-y: auto;
 }
-.pi-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.09); }
+.pi-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,.5); }
 /* text, then icons; previous positions open beneath the icons */
 .pi-body {
   flex: 1;
@@ -83,7 +85,7 @@ navbar_social: true
   display: block;
   object-fit: cover;
   flex-shrink: 0;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  box-shadow: 0 4px 16px rgba(0,0,0,.55);
 }
 .pi-name {
   font-size: 1.1rem;
@@ -141,11 +143,11 @@ navbar_social: true
   transition: all 0.2s ease;
 }
 .pi-link:hover {
-  border-color: #4da6ff;
+  border-color: #3D9BE9;
   color: var(--global-accent-color);
-  background: rgba(77,166,255,0.06);
+  background: rgba(61,155,233,0.06);
 }
-.pi-link i { font-size: 0.85rem; color: #4da6ff; }
+.pi-link i { font-size: 0.85rem; color: #3D9BE9; }
 .pi-link-icon {
   width: 1.9rem;
   height: 1.9rem;
@@ -171,7 +173,7 @@ navbar_social: true
 }
 .join-card i {
   font-size: 2.5rem;
-  color: #4da6ff;
+  color: #3D9BE9;
   opacity: 0.5;
   margin-bottom: 0.8rem;
   display: block;
@@ -179,7 +181,7 @@ navbar_social: true
 .join-card .pi-name { margin: 0 0 0.6rem; }
 .join-card p { font-size: 0.91rem; line-height: 1.75; margin: 0 0 1.2rem; }
 .join-card a.pi-link {
-  border-color: #4da6ff;
+  border-color: #3D9BE9;
   color: var(--global-accent-color);
   font-weight: 600;
 }

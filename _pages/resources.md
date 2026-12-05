@@ -19,7 +19,7 @@ navbar_social: true
   font-size: 1.55rem;
   font-weight: 700;
   padding-bottom: 0.45rem;
-  border-bottom: 3px solid #4da6ff;
+  border-bottom: 3px solid #3D9BE9;
   display: inline-block;
   margin-bottom: 0.6rem;
 }
@@ -30,6 +30,7 @@ navbar_social: true
 
 .tool-card {
   border: 1px solid var(--global-divider-color, #e0e0e0);
+  background: #1E2127;
   border-radius: 12px;
   overflow: hidden;
   margin-bottom: 2.5rem;
@@ -39,36 +40,36 @@ navbar_social: true
   align-items: center;
   gap: 1rem;
   padding: 1.2rem 1.5rem;
-  background: linear-gradient(135deg, #0a2a4a, #154360);
-  color: #fff;
+  background: rgba(61,155,233,.14);
+  color: #EDEFF2;
 }
 .tool-card-header i {
   font-size: 1.6rem;
-  color: #4da6ff;
+  color: #3D9BE9;
 }
 .tool-card-header h3 {
   font-size: 1.05rem;
   font-weight: 700;
   margin: 0 0 0.15rem;
-  color: #fff;
+  color: #EDEFF2;
 }
 .tool-card-header p {
   font-size: 0.82rem;
-  color: #a9cce3;
+  color: #8FCBF5;
   margin: 0;
 }
 .tool-card-header a {
   margin-left: auto;
   font-size: 0.8rem;
-  color: #4da6ff;
+  color: #3D9BE9;
   text-decoration: none;
-  border: 1px solid #4da6ff;
+  border: 1px solid #3D9BE9;
   padding: 0.25rem 0.75rem;
   border-radius: 20px;
   white-space: nowrap;
   flex-shrink: 0;
 }
-.tool-card-header a:hover { background: rgba(77,166,255,0.15); }
+.tool-card-header a:hover { background: rgba(61,155,233,0.15); }
 .tool-embed {
   width: 100%;
   height: 700px;
@@ -89,17 +90,17 @@ navbar_social: true
   font-size: 0.9rem;
   font-weight: 600;
   padding: 0.4rem 1rem;
-  border: 1px solid #4da6ff;
+  border: 1px solid #3D9BE9;
   border-radius: 20px;
   background: transparent;
   color: var(--global-text-color);
   cursor: pointer;
 }
-.tool-tab:hover { background: rgba(77,166,255,0.15); }
+.tool-tab:hover { background: rgba(61,155,233,0.15); }
 .tool-tab.active {
-  background: #0b5cc7;
-  border-color: #0b5cc7;
-  color: #fff;
+  background: #0A6FC2;
+  border-color: #0A6FC2;
+  color: #EDEFF2;
 }
 .tool-card[hidden] { display: none; }
 
@@ -111,6 +112,9 @@ navbar_social: true
   .tool-tab { font-size: 0.85rem; padding: 0.35rem 0.85rem; }
   .tool-embed { height: 600px; }
 }
+
+/* a dark ground while an embedded tool loads */
+.tool-card iframe { background: #1E2127; }
 </style>
 
 <div class="resource-header">

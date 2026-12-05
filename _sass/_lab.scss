@@ -1,0 +1,205 @@
+// Xu Lab theme: the dark look of the home page, applied to every page built on
+// the al-folio layouts. Loaded last, so it wins over the theme variables and
+// base styles before it. The site has one theme, so the light and dark
+// variable sets are pinned to the same palette.
+
+$lab-page: #15171a;
+$lab-tile: #1e2127;
+$lab-raise: #262a31;
+$lab-ink: #edeff2;
+$lab-muted: #a3a8b0;
+$lab-faint: #7a7f88;
+$lab-blue: #3d9be9;
+$lab-blue-deep: #084e86;
+$lab-blue-mid: #0a6fc2;
+$lab-blue-light: #8fcbf5;
+$lab-gold: #f2cf4e;
+$lab-line: rgba(255, 255, 255, 0.08);
+$lab-ring:
+  0 0 0 1px rgba(255, 255, 255, 0.06),
+  0 12px 32px -14px rgba(0, 0, 0, 0.6);
+
+:root,
+html[data-theme="dark"],
+html[data-theme="light"],
+html[data-theme-setting="dark"],
+html[data-theme-setting="light"] {
+  --global-accent-color: #{$lab-blue-light};
+  --global-bg-color: #{$lab-page};
+  --global-code-bg-color: #{$lab-tile};
+  --global-text-color: #{$lab-ink};
+  --global-text-color-light: #{$lab-muted};
+  --global-theme-color: #{$lab-blue};
+  --global-hover-color: #{$lab-blue-light};
+  --global-hover-text-color: #{$lab-page};
+  --global-footer-bg-color: #{$lab-page};
+  --global-footer-text-color: #{$lab-muted};
+  --global-footer-link-color: #{$lab-ink};
+  --global-distill-app-color: #{$lab-ink};
+  --global-divider-color: #{$lab-line};
+  --global-card-bg-color: #{$lab-tile};
+  --global-highlight-color: #{$lab-gold};
+  --global-back-to-top-bg-color: #{rgba($lab-ink, 0.12)};
+  --global-back-to-top-text-color: #{$lab-ink};
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: $lab-page;
+}
+
+body {
+  font-family: Inter, "Noto Sans SC", system-ui, sans-serif;
+  color: $lab-ink;
+  background-image: radial-gradient(circle, #212429 5.5px, transparent 6px);
+  background-size: 24px 24px;
+  padding: 20px max(4vw, 12px) 40px;
+}
+
+// the page column runs full-bleed, with the same 4% margins as the home page
+#main-content.container {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: $lab-ink;
+  font-family: inherit;
+}
+
+a {
+  color: $lab-blue-light;
+}
+a:hover {
+  color: $lab-ink;
+}
+a:focus-visible {
+  outline: 2px solid $lab-blue;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba($lab-blue, 0.4);
+  color: $lab-ink;
+}
+
+hr {
+  border-color: $lab-line;
+}
+
+// tables, code and cards that al-folio draws
+table,
+.table {
+  color: $lab-ink;
+}
+.table td,
+.table th {
+  border-color: $lab-line;
+}
+code,
+pre {
+  background-color: $lab-tile;
+  color: $lab-ink;
+}
+.card {
+  background-color: $lab-tile;
+  border: 0;
+  border-radius: 22px;
+  box-shadow: $lab-ring;
+}
+
+// publications list (/publications/ and the bibliography layout)
+.publications {
+  h2.bibliography {
+    color: $lab-muted;
+    border-top-color: $lab-line;
+    border-bottom-color: $lab-line;
+  }
+  ol.bibliography li {
+    .title {
+      color: $lab-ink;
+    }
+    .author,
+    .periodical {
+      color: $lab-muted;
+    }
+    .author em,
+    .author .more-authors {
+      color: $lab-ink;
+    }
+    abbr.badge {
+      background-color: transparent;
+      color: $lab-blue-light;
+      border: 1px solid rgba($lab-blue, 0.6);
+    }
+    .links a.btn {
+      color: $lab-ink;
+      border-color: rgba($lab-blue, 0.6);
+    }
+    .links a.btn:hover {
+      background-color: $lab-blue-mid;
+      border-color: $lab-blue-mid;
+      color: $lab-ink;
+    }
+  }
+  .preview {
+    border-radius: 6px;
+    box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.65);
+  }
+}
+
+// news list and single news item
+.news table td,
+.news table th {
+  color: $lab-ink;
+  border-color: $lab-line;
+}
+.post-title,
+.post-meta {
+  color: $lab-ink;
+}
+.post-description,
+.post-meta {
+  color: $lab-muted;
+}
+
+// bootstrap and MDB pieces that bring their own light colours
+.btn {
+  box-shadow: none;
+}
+.dropdown-menu {
+  background-color: $lab-tile;
+  border: 0;
+  box-shadow: $lab-ring;
+}
+.dropdown-item {
+  color: $lab-ink;
+}
+.dropdown-item:hover {
+  background-color: $lab-raise;
+  color: $lab-ink;
+}
+.form-control {
+  background-color: $lab-tile;
+  color: $lab-ink;
+  border-color: $lab-line;
+}
+
+// footer: the old fixed footer is gone, the lab footer sits below the page
+.sticky-bottom-footer {
+  display: block;
+}
+
+@media (max-width: 860px) {
+  body {
+    padding-top: 14px;
+  }
+}
