@@ -103,7 +103,7 @@ a:focus-visible{outline:2px solid var(--lab-blue);outline-offset:3px;border-radi
 .covers.has-pick a:not(.is-picked) img{filter:brightness(.5) saturate(.7);transform:scale(.94)}
 .covers a.is-picked img,.covers a.is-picked:hover img{transform:translateY(-22px) scale(1.75);transform-origin:50% 100%;filter:none;box-shadow:0 0 0 2px var(--lab-gold),0 26px 44px -12px rgba(0,0,0,.85)}
 .covers img{transform-origin:50% 100%}
-.covers .cover-hint{position:absolute;left:50%;bottom:249px;transform:translate(-50%,8px) scale(.9);white-space:nowrap;padding:3px 10px;border-radius:999px;background:var(--lab-gold);color:#15171A;font-size:12px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s}
+.covers .cover-hint{position:absolute;left:50%;bottom:249px;transform:translate(-50%,8px) scale(.9);white-space:nowrap;padding:3px 10px;border-radius:999px;background:#F2CF4E;color:#15171A;font-size:12px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s}
 .covers a.is-picked .cover-hint{opacity:1;transform:translate(-50%,0) scale(1);transition:opacity .3s .25s,transform .45s .25s cubic-bezier(.34,1.56,.64,1)}
 
 @media(prefers-reduced-motion:reduce){
@@ -191,9 +191,30 @@ body{margin:0;background-color:var(--lab-page);background-image:radial-gradient(
 .lnp-mol{pointer-events:none}
 .lnp-mol.lnp-zoomed{filter:drop-shadow(0 0 4px rgba(242,207,78,.85))}
 .lnp-zooming .micelle,.lnp-zooming .lnp-shell{animation-play-state:paused!important}
-.lnp-tip{position:absolute;z-index:3;padding:4px 12px;border-radius:999px;background:var(--lab-gold);color:#15171A;font-size:14px;font-weight:600;line-height:1.4;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-6px,-50%);transition:opacity .15s,transform .15s}
+.lnp-tip{position:absolute;z-index:3;padding:4px 12px;border-radius:999px;background:#F2CF4E;color:#15171A;font-size:14px;font-weight:600;line-height:1.4;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-6px,-50%);transition:opacity .15s,transform .15s}
 .lnp-tip.to-left{transform:translate(calc(-100% + 6px),-50%)}
 .lnp-tip.on{opacity:1;transform:translate(0,-50%);transition:opacity .2s .15s,transform .35s .15s cubic-bezier(.34,1.56,.64,1)}
 .lnp-tip.to-left.on{transform:translate(-100%,-50%)}
 @media (prefers-reduced-motion:reduce){.lnp-zoomed,.lnp-tip,.lnp-tip.on{transition:none}}
+/* light theme: the plate and the LNP switch to a light palette too (CSS wins over the SVG attributes) */
+html[data-lab-theme="light"] .plate-fig [fill="#18222D"]{fill:#DCE6F0}
+html[data-lab-theme="light"] .plate-fig .plate>rect:first-child{fill:#F5F9FD;stroke:#C8D7E6}
+html[data-lab-theme="light"] .plate-fig .wells[fill="#12486B"]{fill:#BBD8F0}
+html[data-lab-theme="light"] .plate-fig .wells[fill="#1E6FA8"]{fill:#79B5E6}
+html[data-lab-theme="light"] .plate-fig .wells[fill="#3D9BE9"]{fill:#2E86D3}
+html[data-lab-theme="light"] .plate-fig .wells[fill="#7FC4F2"]{fill:#0A6FC2}
+html[data-lab-theme="light"] .plate-fig .hit{fill:#084E86}
+html[data-lab-theme="light"] .plate-fig .hit-ring{stroke:#D9A300}
+html[data-lab-theme="light"] .plate-fig .packet{fill:#E0A800}
+html[data-lab-theme="light"] .plate-fig .flow{stroke:#3D9BE9}
+html[data-lab-theme="light"] .plate-fig .lnp-shell>circle{fill:#E6F0FA}
+html[data-lab-theme="light"] .plate-fig [stroke="#1C5F89"]{stroke:#86B4DB}
+html[data-lab-theme="light"] .plate-fig .c-help[fill="#3D9BE9"],html[data-lab-theme="light"] .plate-fig .c-ion{fill:#1E78C8}
+html[data-lab-theme="light"] .plate-fig .c-help[fill="#E9F3FB"],html[data-lab-theme="light"] .plate-fig .c-help[fill="#E9F3FB"] circle{fill:#FFFFFF;stroke:#1E78C8;stroke-width:1.4}
+html[data-lab-theme="light"] .plate-fig .c-peghead{fill:#7A818C}
+html[data-lab-theme="light"] .plate-fig .c-peg{stroke:#7A818C}
+html[data-lab-theme="light"] .plate-fig .c-chol{fill:#D98E1F}
+html[data-lab-theme="light"] .plate-fig .c-gene{stroke:#D19A00}
+html[data-lab-theme="light"] .plate-fig .lnp-halo{stroke:#5AA9E6}
+html[data-lab-theme="light"] .plate-fig .lnp-mol path{stroke:#2E86D3}
 {% endraw %}
