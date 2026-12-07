@@ -270,7 +270,9 @@ body{margin:0;background-color:var(--lab-page);background-image:radial-gradient(
 .c-ion circle,.c-help circle,.c-peghead circle{stroke:transparent;stroke-width:7}
 .c-peg path{pointer-events:stroke}
 .c-ion circle,.c-help circle,.c-peghead circle,.c-chol>g{transform-box:fill-box;transform-origin:center;transition:transform .2s cubic-bezier(.2,.7,.3,1)}
-.c-ion circle:hover,.c-help circle:hover,.c-peghead circle:hover,.c-chol>g:hover{transform:scale(1.45)}
+.c-ion circle:hover,.c-help circle:hover,.c-peghead circle:hover{transform:scale(1.45)}
+/* cholesterol: the hovered pair grows as much as the other zoomed parts (owner asked: 1.45 was too small) */
+.c-chol>g:hover,.c-chol>g.lnp-zoomed{transform:scale(var(--zs,2.4))}
 .lnp-zone:has(.c-peg:hover,.c-peghead:hover) .callout-peg path,.lnp-zone:has(.c-help:hover) .callout-help path,.lnp-zone:has(.c-gene-hit:hover,.c-gene:hover) .callout-gene path,.lnp-zone:has(.c-chol:hover) .callout-chol path,.lnp-zone:has(.c-ion:hover) .callout-ion path,.plate-fig:focus-within .callout path{stroke-dashoffset:0;transition:stroke-dashoffset .35s cubic-bezier(.2,.7,.3,1)}
 .lnp-zone:has(.c-peg:hover,.c-peghead:hover) .callout-peg circle,.lnp-zone:has(.c-help:hover) .callout-help circle,.lnp-zone:has(.c-gene-hit:hover,.c-gene:hover) .callout-gene circle,.lnp-zone:has(.c-chol:hover) .callout-chol circle,.lnp-zone:has(.c-ion:hover) .callout-ion circle,.plate-fig:focus-within .callout circle{opacity:1;transform:scale(1);transition:opacity .2s .2s,transform .3s cubic-bezier(.2,.7,.3,1) .2s}
 .lnp-zone:has(.c-peg:hover,.c-peghead:hover) .callout-peg text,.lnp-zone:has(.c-help:hover) .callout-help text,.lnp-zone:has(.c-gene-hit:hover,.c-gene:hover) .callout-gene text,.lnp-zone:has(.c-chol:hover) .callout-chol text,.lnp-zone:has(.c-ion:hover) .callout-ion text,.plate-fig:focus-within .callout text{opacity:1;transform:translateX(0);transition:opacity .25s .25s,transform .35s cubic-bezier(.2,.7,.3,1) .25s}
