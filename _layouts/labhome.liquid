@@ -237,10 +237,10 @@
           var parts = [target],
             mol = null;
           if (found.key === 'gene') parts = [target.parentNode.querySelector('.c-gene')];
+          // cholesterol: its two rings are one group (.chol-mol) and grow together
           if (found.key === 'chol' && target.tagName === 'polygon') {
-            var all = Array.prototype.slice.call(target.parentNode.children),
-              k = all.indexOf(target);
-            parts = [all[k - (k % 2)], all[k - (k % 2) + 1]].filter(Boolean);
+            target = target.parentNode;
+            parts = [target];
           }
           if (found.key === 'peg' && target.tagName === 'path') target = nearestHead(target, '.c-peghead circle') || target;
           if (target.tagName === 'circle' && found.key !== 'gene') parts = [(mol = molecule(target, found.key))];
