@@ -217,6 +217,8 @@ html[data-lab-theme="light"] .plate-fig .c-chol{fill:#D98E1F}
 html[data-lab-theme="light"] .plate-fig .c-gene{stroke:#D19A00}
 html[data-lab-theme="light"] .plate-fig .lnp-halo{stroke:#5AA9E6}
 html[data-lab-theme="light"] .plate-fig .lnp-mol path{stroke:#2E86D3}
-/* the lab name and the hero statement are blue (owner asked) */
-#top h1,#top .statement{color:var(--lab-blue)}
+/* light theme: the lab name and the hero statement are blue (owner asked); dark keeps them white */
+html[data-lab-theme="light"] #top h1,html[data-lab-theme="light"] #top .statement{color:var(--lab-blue)}
+/* desktop: the plate + LNP figure (and its captions) drawn at 75% of the column, centred (owner asked) */
+@media (min-width:861px){#top figure.plate-fig{width:75%;justify-self:center;margin-left:auto!important;margin-right:auto!important}}
 {% endraw %}
