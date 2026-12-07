@@ -1,0 +1,28 @@
+{%- comment -%}
+  The lab's two colour themes. Every page includes this first in its <head>.
+  Dark is the default; the sun/moon button in the nav (lab_nav.liquid) switches to light and back,
+  and the choice is kept in localStorage ('lab-theme'). The script runs before anything is drawn,
+  so a page never flashes the other theme while it loads.
+{%- endcomment -%}
+<meta name="theme-color" content="#15171A">
+<script>
+  (function () {
+    var t = null;
+    try {
+      t = localStorage.getItem('lab-theme');
+    } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      t = 'dark';
+    }
+    document.documentElement.setAttribute('data-lab-theme', t);
+    if (t === 'light') {
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#EEF3F8');
+    }
+  })();
+</script>
+<style>
+  {% raw %}
+  :root{--lab-page:#15171A;--lab-tile:#1E2127;--lab-raise:#262A31;--lab-dot:#212429;--lab-ink:#EDEFF2;--lab-muted:#A3A8B0;--lab-faint:#7A7F88;--lab-blue:#3D9BE9;--lab-blue-light:#8FCBF5;--lab-blue-deep:#084E86;--lab-blue-mid:#0A6FC2;--lab-gold:#F2CF4E;--lab-line:rgba(255,255,255,.07);--lab-shadow:rgba(0,0,0,.6);color-scheme:dark}
+  html[data-lab-theme="light"]{--lab-page:#EEF3F8;--lab-tile:#FFFFFF;--lab-raise:#E3EAF2;--lab-dot:#E1E8F0;--lab-ink:#15171A;--lab-muted:#525A66;--lab-faint:#6A717C;--lab-blue:#0A6FC2;--lab-blue-light:#005DB6;--lab-blue-deep:#8FCBF5;--lab-blue-mid:#3D9BE9;--lab-gold:#B88A00;--lab-line:rgba(21,40,64,.1);--lab-shadow:rgba(30,60,100,.22);color-scheme:light}
+  {% endraw %}
+</style>

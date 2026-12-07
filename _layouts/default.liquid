@@ -22,7 +22,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap"
     >
-    <meta name="theme-color" content="#15171A">
+    {% include lab_theme.liquid %}
     {%- if ui_lang == 'zh' -%}
       {%- assign en_url = page.url | remove_first: '/zh' -%}
       {%- assign zh_url = page.url -%}

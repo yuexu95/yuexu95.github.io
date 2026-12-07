@@ -1,23 +1,27 @@
 // Xu Lab theme: the dark look of the home page, applied to every page built on
 // the al-folio layouts. Loaded last, so it wins over the theme variables and
-// base styles before it. The site has one theme, so the light and dark
-// variable sets are pinned to the same palette.
+// base styles before it. al-folio's own light and dark variable sets are both
+// pinned to the lab palette; the lab's theme switch drives that palette.
 
-$lab-page: #15171a;
-$lab-tile: #1e2127;
-$lab-raise: #262a31;
-$lab-ink: #edeff2;
-$lab-muted: #a3a8b0;
-$lab-faint: #7a7f88;
-$lab-blue: #3d9be9;
-$lab-blue-deep: #084e86;
-$lab-blue-mid: #0a6fc2;
-$lab-blue-light: #8fcbf5;
-$lab-gold: #f2cf4e;
-$lab-line: rgba(255, 255, 255, 0.08);
+// The colours are CSS variables defined in _includes/lab_theme.liquid (dark by
+// default, light when html carries data-lab-theme="light"), so the theme
+// switch in the nav changes every page without rebuilding this stylesheet.
+$lab-page: var(--lab-page);
+$lab-tile: var(--lab-tile);
+$lab-raise: var(--lab-raise);
+$lab-dot: var(--lab-dot);
+$lab-ink: var(--lab-ink);
+$lab-muted: var(--lab-muted);
+$lab-faint: var(--lab-faint);
+$lab-blue: var(--lab-blue);
+$lab-blue-deep: var(--lab-blue-deep);
+$lab-blue-mid: var(--lab-blue-mid);
+$lab-blue-light: var(--lab-blue-light);
+$lab-gold: var(--lab-gold);
+$lab-line: var(--lab-line);
 $lab-ring:
-  0 0 0 1px rgba(255, 255, 255, 0.06),
-  0 12px 32px -14px rgba(0, 0, 0, 0.6);
+  0 0 0 1px var(--lab-line),
+  0 12px 32px -14px var(--lab-shadow);
 
 :root,
 html[data-theme="dark"],
@@ -39,9 +43,8 @@ html[data-theme-setting="light"] {
   --global-divider-color: #{$lab-line};
   --global-card-bg-color: #{$lab-tile};
   --global-highlight-color: #{$lab-gold};
-  --global-back-to-top-bg-color: #{rgba($lab-ink, 0.12)};
+  --global-back-to-top-bg-color: #{var(--lab-line)};
   --global-back-to-top-text-color: #{$lab-ink};
-  color-scheme: dark;
 }
 
 html,
@@ -52,7 +55,7 @@ body {
 body {
   font-family: Inter, "Noto Sans SC", system-ui, sans-serif;
   color: $lab-ink;
-  background-image: radial-gradient(circle, #212429 5.5px, transparent 6px);
+  background-image: radial-gradient(circle, #{$lab-dot} 5.5px, transparent 6px);
   background-size: 24px 24px;
   padding: 20px clamp(12px, 4vw, 69px) 40px;
 }
@@ -96,7 +99,7 @@ a:focus-visible {
 }
 
 ::selection {
-  background: rgba($lab-blue, 0.4);
+  background: rgba(61, 155, 233, 0.4);
   color: $lab-ink;
 }
 
@@ -147,11 +150,11 @@ pre {
     abbr.badge {
       background-color: transparent;
       color: $lab-blue-light;
-      border: 1px solid rgba($lab-blue, 0.6);
+      border: 1px solid rgba(61, 155, 233, 0.6);
     }
     .links a.btn {
       color: $lab-ink;
-      border-color: rgba($lab-blue, 0.6);
+      border-color: rgba(61, 155, 233, 0.6);
     }
     .links a.btn:hover {
       background-color: $lab-blue-mid;

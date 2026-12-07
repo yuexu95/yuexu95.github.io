@@ -6,8 +6,8 @@
 .research-hero {
   position: relative;
   overflow: hidden;
-  background: #1E2127;
-  box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 12px 32px -14px rgba(0,0,0,.6);
+  background: var(--lab-tile);
+  box-shadow: 0 0 0 1px var(--lab-line), 0 12px 32px -14px var(--lab-shadow);
   border-radius: 22px;
   padding: 2rem 2.2rem;
   margin: 1rem 0 2.5rem;
@@ -20,18 +20,18 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #8FCBF5;
+  color: var(--lab-blue-light);
   margin-bottom: 0.7rem;
 }
-.research-eyebrow i { font-size: 1.15rem; color: #3D9BE9; }
+.research-eyebrow i { font-size: 1.15rem; color: var(--lab-blue); }
 .research-hero h2 {
   font-size: 1.5rem;
   font-weight: 800;
-  color: #EDEFF2;
+  color: var(--lab-ink);
   margin: 0 0 0.8rem;
 }
 .research-hero p {
-  color: #A3A8B0;
+  color: var(--lab-muted);
   font-size: 0.97rem;
   line-height: 1.8;
   margin: 0;
@@ -44,7 +44,7 @@
   font-weight: 700;
   margin-bottom: 1.6rem;
   padding-bottom: 0.45rem;
-  border-bottom: 3px solid #3D9BE9;
+  border-bottom: 3px solid var(--lab-blue);
   display: inline-block;
 }
 
@@ -72,7 +72,7 @@
   align-items: center;
   justify-content: center;
 }
-.area-icon i { font-size: 1.6rem; color: #3D9BE9; }
+.area-icon i { font-size: 1.6rem; color: var(--lab-blue); }
 .area-num {
   display: block;
   font-size: 0.72rem;
@@ -111,14 +111,14 @@
   display: flex;
   flex-direction: column;
   border: 1px solid var(--global-divider-color, #e0e0e0);
-  border-top: 3px solid #3D9BE9;
+  border-top: 3px solid var(--lab-blue);
   border-radius: 12px;
   padding: 1rem 1.1rem;
-  background: #1E2127;
+  background: var(--lab-tile);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 .proj:hover {
-  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+  box-shadow: 0 8px 24px var(--lab-shadow);
   transform: translateY(-2px);
 }
 .proj h4 {
@@ -150,7 +150,7 @@
   font-size: 0.75rem;
   padding: 0.22rem 0.7rem;
   border-radius: 20px;
-  border: 1px solid #3D9BE9;
+  border: 1px solid var(--lab-blue);
   color: var(--global-accent-color);
   font-weight: 600;
   background: rgba(61,155,233,0.06);
@@ -159,9 +159,9 @@
 }
 .pub-pill i { font-size: 0.85rem; }
 a.pub-pill:hover {
-  background: #0A6FC2;
-  border-color: #0A6FC2;
-  color: #EDEFF2;
+  background: var(--lab-blue-mid);
+  border-color: var(--lab-blue-mid);
+  color: var(--lab-ink);
   text-decoration: none;
 }
 
