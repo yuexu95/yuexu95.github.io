@@ -1,10 +1,10 @@
 {%- comment -%}
   The lab's two colour themes. Every page includes this first in its <head>.
-  Dark is the default; the sun/moon button in the nav (lab_nav.liquid) switches to light and back,
+  Light is the default; the sun/moon button in the nav (lab_nav.liquid) switches to dark and back,
   and the choice is kept in localStorage ('lab-theme'). The script runs before anything is drawn,
   so a page never flashes the other theme while it loads.
 {%- endcomment -%}
-<meta name="theme-color" content="#15171A">
+<meta name="theme-color" content="#EEF3F8">
 <script>
   (function () {
     var t = null;
@@ -12,11 +12,11 @@
       t = localStorage.getItem('lab-theme');
     } catch (e) {}
     if (t !== 'light' && t !== 'dark') {
-      t = 'dark';
+      t = 'light';
     }
     document.documentElement.setAttribute('data-lab-theme', t);
-    if (t === 'light') {
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#EEF3F8');
+    if (t === 'dark') {
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#15171A');
     }
   })();
 </script>
