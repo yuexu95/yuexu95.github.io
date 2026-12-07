@@ -46,8 +46,9 @@ a:focus-visible{outline:2px solid var(--lab-blue);outline-offset:3px;border-radi
 .lnp-shell{animation:lnpbreathe 8s ease-in-out infinite}
 .micelle{animation:lnpdrift 80s linear infinite}
 .flow{animation:flowdash 2.6s linear infinite}
-.plate-fig:hover .wells circle,.plate-fig:focus-within .wells circle{animation:wellpop 2.8s ease-in-out infinite}
-.plate-fig:hover .hit,.plate-fig:focus-within .hit{animation:hitflash 2.8s ease-in-out infinite}
+/* only the lit well under the pointer pulses (owner asked), with no ripple delay */
+.wells circle:hover{animation:wellpop 2.8s ease-in-out infinite;animation-delay:0s!important}
+.hit:hover{animation:hitflash 2.8s ease-in-out infinite}
 /* the gold ring, the travelling pulse and the particle glow run on their own; only the wells wait for the pointer */
 .hit-ring{animation:ringpulse 2.8s cubic-bezier(.2,.7,.3,1) infinite 1.2s}
 .packet{animation:packet 2.8s cubic-bezier(.3,0,.5,1) infinite 1.42s;filter:drop-shadow(0 0 5px rgba(242,207,78,.9))}
@@ -108,7 +109,7 @@ a:focus-visible{outline:2px solid var(--lab-blue);outline-offset:3px;border-radi
 
 @media(prefers-reduced-motion:reduce){
   #top h1 .rv,.en1,.en2,.en3,.en4,#top figure,#platform,#recognition,#news,#papers,#people,#join,.flow,.lnp-shell,.lnp-core,.micelle,.covers a,.cta:hover::after{animation:none}
-  .plate-fig:hover .wells circle,.plate-fig:hover .hit,.plate-fig:focus-within .wells circle,.plate-fig:focus-within .hit,.hit-ring,.packet,.lnp-glow{animation:none}
+  .wells circle:hover,.hit:hover,.hit-ring,.packet,.lnp-glow{animation:none}
   #platform li,.pub,#news li,#people>div>div,#people img,.covers a,.covers img,.covers.has-pick img,.covers .cover-hint,.covers a.is-picked .cover-hint,.cta,.ico{transition:none}
 }
 @media (max-width:860px){.g{grid-template-columns:minmax(0,1fr)!important}.g>*{grid-column:auto!important}.hide-s{display:none!important}}
@@ -219,6 +220,4 @@ html[data-lab-theme="light"] .plate-fig .lnp-halo{stroke:#5AA9E6}
 html[data-lab-theme="light"] .plate-fig .lnp-mol path{stroke:#2E86D3}
 /* light theme: the lab name and the hero statement are blue (owner asked); dark keeps them white */
 html[data-lab-theme="light"] #top h1,html[data-lab-theme="light"] #top .statement{color:var(--lab-blue)}
-/* desktop: the plate + LNP figure (and its captions) drawn at 75% of the column, centred (owner asked) */
-@media (min-width:861px){#top figure.plate-fig{width:75%;justify-self:center;margin-left:auto!important;margin-right:auto!important}}
 {% endraw %}
