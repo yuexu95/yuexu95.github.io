@@ -8,7 +8,8 @@ a:focus-visible{outline:2px solid var(--lab-blue);outline-offset:3px;border-radi
 .pub h4{margin:0;font-size:16px;font-weight:600;line-height:1.4}
 .pub p{margin:4px 0 0;font-size:14px;color:var(--lab-muted)}
 .pub{margin:0 0 20px}
-.j{font-style:italic;font-weight:700;color:var(--lab-blue);margin-right:6px}
+.j{font-style:italic;font-weight:700;color:var(--lab-blue-light);margin-right:6px}
+html[data-lab-theme="light"] .j{color:#005CB9}
 .me{color:var(--lab-ink)}
 /* ---- one load choreography ---- */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
