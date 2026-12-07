@@ -11,7 +11,7 @@
     <meta property="og:title" content="{{ page.head_title | default: site.title }}">
     <meta property="og:description" content="{{ page.description }}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
-    <meta name="theme-color" content="#15171A">
+    {% include lab_theme.liquid %}
     <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
     <link rel="alternate" hreflang="zh-Hans" href="{{ '/zh/' | absolute_url }}">
 

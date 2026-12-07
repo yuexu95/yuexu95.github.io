@@ -89,6 +89,42 @@
       <a href="{{ other_href | relative_url }}" lang="zh-Hans" hreflang="zh-Hans">中文</a>
     {%- endif %}
   </div>
+  <button
+    type="button"
+    class="themetoggle"
+    data-label-light="{% if zh %}切换到浅色{% else %}Switch to light theme{% endif %}"
+    data-label-dark="{% if zh %}切换到深色{% else %}Switch to dark theme{% endif %}"
+    aria-label="{% if zh %}切换到浅色{% else %}Switch to light theme{% endif %}"
+  >
+    <svg
+      class="ico-sun"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4.2"/>
+      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>
+    </svg>
+    <svg
+      class="ico-moon"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+    </svg>
+  </button>
   <div class="navscrim" hidden></div>
 </nav>
 <script>
@@ -118,5 +154,30 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('nav-open')) set(false);
     });
+    // Light/dark switch: the theme was already applied in <head> (lab_theme.liquid); this flips and remembers it.
+    var themeBtn = nav.querySelector('.themetoggle');
+    var root = document.documentElement;
+    function showTheme() {
+      var light = root.getAttribute('data-lab-theme') === 'light';
+      themeBtn.setAttribute('aria-label', themeBtn.getAttribute(light ? 'data-label-dark' : 'data-label-light'));
+      themeBtn.title = themeBtn.getAttribute('aria-label');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute('content', light ? '#EEF3F8' : '#15171A');
+      }
+    }
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-lab-theme') === 'light' ? 'dark' : 'light';
+      root.classList.add('theme-switching');
+      root.setAttribute('data-lab-theme', next);
+      try {
+        localStorage.setItem('lab-theme', next);
+      } catch (e) {}
+      showTheme();
+      setTimeout(function () {
+        root.classList.remove('theme-switching');
+      }, 450);
+    });
+    showTheme();
   })();
 </script>

@@ -9,7 +9,7 @@
   font-size: 1.55rem;
   font-weight: 700;
   padding-bottom: 0.45rem;
-  border-bottom: 3px solid #3D9BE9;
+  border-bottom: 3px solid var(--lab-blue);
   display: inline-block;
   margin-bottom: 0.6rem;
 }
@@ -20,7 +20,7 @@
 
 .tool-card {
   border: 1px solid var(--global-divider-color, #e0e0e0);
-  background: #1E2127;
+  background: var(--lab-tile);
   border-radius: 12px;
   overflow: hidden;
   margin-bottom: 2.5rem;
@@ -31,29 +31,29 @@
   gap: 1rem;
   padding: 1.2rem 1.5rem;
   background: rgba(61,155,233,.14);
-  color: #EDEFF2;
+  color: var(--lab-ink);
 }
 .tool-card-header i {
   font-size: 1.6rem;
-  color: #3D9BE9;
+  color: var(--lab-blue);
 }
 .tool-card-header h3 {
   font-size: 1.05rem;
   font-weight: 700;
   margin: 0 0 0.15rem;
-  color: #EDEFF2;
+  color: var(--lab-ink);
 }
 .tool-card-header p {
   font-size: 0.82rem;
-  color: #8FCBF5;
+  color: var(--lab-blue-light);
   margin: 0;
 }
 .tool-card-header a {
   margin-left: auto;
   font-size: 0.8rem;
-  color: #3D9BE9;
+  color: var(--lab-blue);
   text-decoration: none;
-  border: 1px solid #3D9BE9;
+  border: 1px solid var(--lab-blue);
   padding: 0.25rem 0.75rem;
   border-radius: 20px;
   white-space: nowrap;
@@ -65,7 +65,7 @@
   width: calc(100% - 28px);
   height: 700px;
   margin: 0 14px 14px;
-  border: 1px solid rgba(255,255,255,.1);
+  border: 1px solid var(--lab-line);
   border-radius: 14px;
   display: block;
 }
@@ -83,7 +83,7 @@
   font-size: 0.9rem;
   font-weight: 600;
   padding: 0.4rem 1rem;
-  border: 1px solid #3D9BE9;
+  border: 1px solid var(--lab-blue);
   border-radius: 20px;
   background: transparent;
   color: var(--global-text-color);
@@ -91,9 +91,9 @@
 }
 .tool-tab:hover { background: rgba(61,155,233,0.15); }
 .tool-tab.active {
-  background: #0A6FC2;
-  border-color: #0A6FC2;
-  color: #EDEFF2;
+  background: var(--lab-blue-mid);
+  border-color: var(--lab-blue-mid);
+  color: var(--lab-ink);
 }
 .tool-card[hidden] { display: none; }
 
@@ -107,5 +107,5 @@
 }
 
 /* a dark ground while an embedded tool loads */
-.tool-card iframe { background: #15171A; }
+.tool-card iframe { background: var(--lab-page); }
 @media (max-width: 600px) { .tool-embed { width: calc(100% - 16px); margin: 0 8px 8px; border-radius: 10px; } }
