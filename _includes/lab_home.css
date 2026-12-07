@@ -37,7 +37,7 @@ a:focus-visible{outline:2px solid var(--lab-blue);outline-offset:3px;border-radi
 @keyframes wellpop{0%,100%{transform:scale(1)}42%{transform:scale(1.28)}}
 @keyframes hitflash{0%,100%{transform:scale(1)}42%{transform:scale(1.42)}}
 @keyframes ringpulse{0%{transform:scale(1);opacity:1}40%{transform:scale(1.62);opacity:0}41%{transform:scale(.9);opacity:0}52%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes packet{0%{opacity:0;transform:translate(0,0)}8%{opacity:1;transform:translate(0,0)}46%{opacity:1;transform:translate(214px,10px)}56%,100%{opacity:0;transform:translate(214px,10px)}}
+@keyframes packet{0%{opacity:0;transform:translate(0,0)}8%{opacity:1;transform:translate(0,0)}46%{opacity:1;transform:translate(311px,10px)}56%,100%{opacity:0;transform:translate(311px,10px)}}
 @keyframes lnpdrift{to{transform:rotate(-360deg)}}
 @keyframes lnpbreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.016)}}
 @keyframes flowdash{to{stroke-dashoffset:-44}}
@@ -46,9 +46,9 @@ a:focus-visible{outline:2px solid var(--lab-blue);outline-offset:3px;border-radi
 .lnp-shell{animation:lnpbreathe 8s ease-in-out infinite}
 .micelle{animation:lnpdrift 80s linear infinite}
 .flow{animation:flowdash 2.6s linear infinite}
-/* only the lit well under the pointer pulses (owner asked), with no ripple delay */
-.wells circle:hover{animation:wellpop 2.8s ease-in-out infinite;animation-delay:0s!important}
-.hit:hover{animation:hitflash 2.8s ease-in-out infinite}
+/* the lit well under the pointer grows at once and stays big while hovered, like the LNP parts (owner asked) */
+.wells circle,.hit{transition:transform .2s cubic-bezier(.2,.7,.3,1)}
+.wells circle:hover,.hit:hover{transform:scale(1.45)}
 /* the gold ring, the travelling pulse and the particle glow run on their own; only the wells wait for the pointer */
 .hit-ring{animation:ringpulse 2.8s cubic-bezier(.2,.7,.3,1) infinite 1.2s}
 .packet{animation:packet 2.8s cubic-bezier(.3,0,.5,1) infinite 1.42s;filter:drop-shadow(0 0 5px rgba(242,207,78,.9))}
@@ -109,7 +109,7 @@ a:focus-visible{outline:2px solid var(--lab-blue);outline-offset:3px;border-radi
 
 @media(prefers-reduced-motion:reduce){
   #top h1 .rv,.en1,.en2,.en3,.en4,#top figure,#platform,#recognition,#news,#papers,#people,#join,.flow,.lnp-shell,.lnp-core,.micelle,.covers a,.cta:hover::after{animation:none}
-  .wells circle:hover,.hit:hover,.hit-ring,.packet,.lnp-glow{animation:none}
+  .hit-ring,.packet,.lnp-glow{animation:none}.wells circle,.hit{transition:none}
   #platform li,.pub,#news li,#people>div>div,#people img,.covers a,.covers img,.covers.has-pick img,.covers .cover-hint,.covers a.is-picked .cover-hint,.cta,.ico{transition:none}
 }
 @media (max-width:860px){.g{grid-template-columns:minmax(0,1fr)!important}.g>*{grid-column:auto!important}.hide-s{display:none!important}}
