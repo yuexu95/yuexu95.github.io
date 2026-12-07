@@ -217,4 +217,6 @@ html[data-lab-theme="light"] .plate-fig .c-chol{fill:#D98E1F}
 html[data-lab-theme="light"] .plate-fig .c-gene{stroke:#D19A00}
 html[data-lab-theme="light"] .plate-fig .lnp-halo{stroke:#5AA9E6}
 html[data-lab-theme="light"] .plate-fig .lnp-mol path{stroke:#2E86D3}
+/* the lab name and the hero statement are blue (owner asked) */
+#top h1,#top .statement{color:var(--lab-blue)}
 {% endraw %}
