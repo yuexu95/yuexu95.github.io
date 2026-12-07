@@ -213,8 +213,6 @@ html[data-lab-theme="light"] .plate-fig .c-help[fill="#3D9BE9"],html[data-lab-th
 html[data-lab-theme="light"] .plate-fig .c-help[fill="#E9F3FB"],html[data-lab-theme="light"] .plate-fig .c-help[fill="#E9F3FB"] circle{fill:#FFFFFF;stroke:#1E78C8;stroke-width:1.4}
 html[data-lab-theme="light"] .plate-fig .c-peghead{fill:#7A818C}
 html[data-lab-theme="light"] .plate-fig .c-peg{stroke:#7A818C}
-html[data-lab-theme="light"] .plate-fig .c-chol{fill:#D98E1F}
-html[data-lab-theme="light"] .plate-fig .c-gene{stroke:#D19A00}
 html[data-lab-theme="light"] .plate-fig .lnp-halo{stroke:#5AA9E6}
 html[data-lab-theme="light"] .plate-fig .lnp-mol path{stroke:#2E86D3}
 {% endraw %}
