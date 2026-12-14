@@ -63,46 +63,18 @@
 .tool-embed {
   box-sizing: border-box;
   width: calc(100% - 28px);
-  height: 700px;
+  height: max(700px, 80vh);
   margin: 0 14px 14px;
   border: 1px solid var(--lab-line);
   border-radius: 14px;
   display: block;
 }
 
-.tool-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-.tool-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  padding: 0.4rem 1rem;
-  border: 1px solid var(--lab-blue);
-  border-radius: 20px;
-  background: transparent;
-  color: var(--global-text-color);
-  cursor: pointer;
-}
-.tool-tab:hover { background: rgba(61,155,233,0.15); }
-.tool-tab.active {
-  background: var(--lab-blue-mid);
-  border-color: var(--lab-blue-mid);
-  color: var(--lab-ink);
-}
-.tool-card[hidden] { display: none; }
-
 @media (max-width: 600px) {
   /* move the "Open in full" button below the title so the text isn't squeezed */
   .tool-card-header { flex-wrap: wrap; align-items: flex-start; gap: 0.6rem 0.8rem; padding: 1rem 1.1rem; }
   .tool-card-header > div { flex: 1 1 calc(100% - 2.4rem); min-width: 0; }
   .tool-card-header a { margin-left: 2.4rem; }
-  .tool-tab { font-size: 0.85rem; padding: 0.35rem 0.85rem; }
   .tool-embed { height: 600px; }
 }
 
