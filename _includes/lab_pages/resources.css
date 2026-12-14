@@ -48,18 +48,30 @@
   color: var(--lab-blue-light);
   margin: 0;
 }
-.tool-card-header a {
+.tool-card-actions {
   margin-left: auto;
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.tool-card-header a,
+.tool-fs {
   font-size: 0.8rem;
+  font-family: inherit;
   color: var(--lab-blue);
+  background: none;
   text-decoration: none;
   border: 1px solid var(--lab-blue);
   padding: 0.25rem 0.75rem;
   border-radius: 20px;
   white-space: nowrap;
-  flex-shrink: 0;
+  cursor: pointer;
+  line-height: 1.5;
 }
-.tool-card-header a:hover { background: rgba(61,155,233,0.15); }
+.tool-card-header a:hover,
+.tool-fs:hover { background: rgba(61,155,233,0.15); }
+/* when the embed is fullscreen, drop the rounded frame so it fills the screen */
+.tool-embed:fullscreen { width: 100%; height: 100%; margin: 0; border: none; border-radius: 0; }
 .tool-embed {
   box-sizing: border-box;
   width: calc(100% - 28px);
@@ -74,7 +86,7 @@
   /* move the "Open in full" button below the title so the text isn't squeezed */
   .tool-card-header { flex-wrap: wrap; align-items: flex-start; gap: 0.6rem 0.8rem; padding: 1rem 1.1rem; }
   .tool-card-header > div { flex: 1 1 calc(100% - 2.4rem); min-width: 0; }
-  .tool-card-header a { margin-left: 2.4rem; }
+  .tool-card-actions { margin-left: 2.4rem; }
   .tool-embed { height: 600px; }
 }
 
