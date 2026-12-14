@@ -204,18 +204,30 @@ html[data-lab-theme="light"] .publications ol.bibliography li div .links a.btn{b
   color: var(--lab-blue-light);
   margin: 0;
 }
-.tool-card-header a {
+.tool-card-actions {
   margin-left: auto;
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.tool-card-header a,
+.tool-fs {
   font-size: 0.8rem;
+  font-family: inherit;
   color: var(--lab-blue);
+  background: none;
   text-decoration: none;
   border: 1px solid var(--lab-blue);
   padding: 0.25rem 0.75rem;
   border-radius: 20px;
   white-space: nowrap;
-  flex-shrink: 0;
+  cursor: pointer;
+  line-height: 1.5;
 }
-.tool-card-header a:hover { background: rgba(61,155,233,0.15); }
+.tool-card-header a:hover,
+.tool-fs:hover { background: rgba(61,155,233,0.15); }
+/* when the embed is fullscreen, drop the rounded frame so it fills the screen */
+.tool-embed:fullscreen { width: 100%; height: 100%; margin: 0; border: none; border-radius: 0; }
 .tool-embed {
   box-sizing: border-box;
   width: calc(100% - 28px);
@@ -230,7 +242,7 @@ html[data-lab-theme="light"] .publications ol.bibliography li div .links a.btn{b
   /* move the "Open in full" button below the title so the text isn't squeezed */
   .tool-card-header { flex-wrap: wrap; align-items: flex-start; gap: 0.6rem 0.8rem; padding: 1rem 1.1rem; }
   .tool-card-header > div { flex: 1 1 calc(100% - 2.4rem); min-width: 0; }
-  .tool-card-header a { margin-left: 2.4rem; }
+  .tool-card-actions { margin-left: 2.4rem; }
   .tool-embed { height: 600px; }
 }
 
@@ -238,6 +250,16 @@ html[data-lab-theme="light"] .publications ol.bibliography li div .links a.btn{b
 .tool-card iframe { background: var(--lab-page); }
 @media (max-width: 600px) { .tool-embed { width: calc(100% - 16px); margin: 0 8px 8px; border-radius: 10px; } }
 
-</style> <div class="resource-header"> <h2>Tools &amp; Resources</h2> <p>Interactive tools developed by the Xu Lab to support lipid nanoparticle research and nucleic acid delivery.</p> </div> <div class="tool-card" id="tool-lab"> <div class="tool-card-header"> <i aria-hidden="true" class="ti ti-package"></i> <div> <h3>Lab Inventory &amp; Tools</h3> <p>Reagents, cell lines and kits stocked in the Xu Lab, plus the LNP formulation calculator and the Prism template picker, all in one site.</p> </div> <a href="https://lab-inventory-2s9.pages.dev/" target="_blank" rel="noopener">Open in full <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a> </div> <iframe class="tool-embed" src="https://lab-inventory-2s9.pages.dev/" title="Lab Inventory &amp; Tools"></iframe> </div> </article> </div> </div> <footer class="labfoot" role="contentinfo"> <p>Children's Mercy Research Institute, 2401 Gillham Rd, Kansas City, MO 64108 · <a href="mailto:yxu@cmh.edu">yxu@cmh.edu</a></p> <p class="labfoot-date">Last updated December 2026</p> </footer> <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> <script src="/assets/js/bootstrap.bundle.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?a0db7e5d5c70cc3252b3138b0c91dcaf" type="text/javascript"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script> <script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script> <script defer src="/assets/js/common.js?e0514a05c5c95ac1a93a8dfd5249b92e"></script> <script defer src="/assets/js/copy_code.js?c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/js/mathjax-setup.js?a5bb4e6a542c546dd929b24b8b236dfd"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script> <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script> <script>
+</style> <div class="resource-header"> <h2>Tools &amp; Resources</h2> <p>Interactive tools developed by the Xu Lab to support lipid nanoparticle research and nucleic acid delivery.</p> </div> <div class="tool-card" id="tool-lab"> <div class="tool-card-header"> <i aria-hidden="true" class="ti ti-package"></i> <div> <h3>Lab Inventory &amp; Tools</h3> <p>Reagents, cell lines and kits stocked in the Xu Lab, plus the LNP formulation calculator and the Prism template picker, all in one site.</p> </div> <div class="tool-card-actions"> <button type="button" class="tool-fs">Fullscreen <span aria-hidden="true">⛶</span></button> <a href="https://lab-inventory-2s9.pages.dev/" target="_blank" rel="noopener">New tab <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a> </div> </div> <iframe class="tool-embed" src="https://lab-inventory-2s9.pages.dev/" title="Lab Inventory &amp; Tools" allowfullscreen=""></iframe> </div> <script>
+// "Fullscreen" expands the embedded site to the whole screen (Esc to leave),
+// so it can be used in place without opening a new tab.
+document.querySelectorAll('.tool-fs').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var frame = btn.closest('.tool-card').querySelector('.tool-embed');
+    var req = frame && (frame.requestFullscreen || frame.webkitRequestFullscreen);
+    if (req) { req.call(frame); } else { window.open(frame.src, '_blank', 'noopener'); }
+  });
+});
+</script> </article> </div> </div> <footer class="labfoot" role="contentinfo"> <p>Children's Mercy Research Institute, 2401 Gillham Rd, Kansas City, MO 64108 · <a href="mailto:yxu@cmh.edu">yxu@cmh.edu</a></p> <p class="labfoot-date">Last updated December 2026</p> </footer> <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> <script src="/assets/js/bootstrap.bundle.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?a0db7e5d5c70cc3252b3138b0c91dcaf" type="text/javascript"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script> <script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script> <script defer src="/assets/js/common.js?e0514a05c5c95ac1a93a8dfd5249b92e"></script> <script defer src="/assets/js/copy_code.js?c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/js/mathjax-setup.js?a5bb4e6a542c546dd929b24b8b236dfd"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script> <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script> <script>
     addBackToTop();
   </script> </body> </html>
