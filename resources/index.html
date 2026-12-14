@@ -219,46 +219,18 @@ html[data-lab-theme="light"] .publications ol.bibliography li div .links a.btn{b
 .tool-embed {
   box-sizing: border-box;
   width: calc(100% - 28px);
-  height: 700px;
+  height: max(700px, 80vh);
   margin: 0 14px 14px;
   border: 1px solid var(--lab-line);
   border-radius: 14px;
   display: block;
 }
 
-.tool-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-.tool-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  padding: 0.4rem 1rem;
-  border: 1px solid var(--lab-blue);
-  border-radius: 20px;
-  background: transparent;
-  color: var(--global-text-color);
-  cursor: pointer;
-}
-.tool-tab:hover { background: rgba(61,155,233,0.15); }
-.tool-tab.active {
-  background: var(--lab-blue-mid);
-  border-color: var(--lab-blue-mid);
-  color: var(--lab-ink);
-}
-.tool-card[hidden] { display: none; }
-
 @media (max-width: 600px) {
   /* move the "Open in full" button below the title so the text isn't squeezed */
   .tool-card-header { flex-wrap: wrap; align-items: flex-start; gap: 0.6rem 0.8rem; padding: 1rem 1.1rem; }
   .tool-card-header > div { flex: 1 1 calc(100% - 2.4rem); min-width: 0; }
   .tool-card-header a { margin-left: 2.4rem; }
-  .tool-tab { font-size: 0.85rem; padding: 0.35rem 0.85rem; }
   .tool-embed { height: 600px; }
 }
 
@@ -266,33 +238,6 @@ html[data-lab-theme="light"] .publications ol.bibliography li div .links a.btn{b
 .tool-card iframe { background: var(--lab-page); }
 @media (max-width: 600px) { .tool-embed { width: calc(100% - 16px); margin: 0 8px 8px; border-radius: 10px; } }
 
-</style> <div class="resource-header"> <h2>Tools &amp; Resources</h2> <p>Interactive tools developed by the Xu Lab to support lipid nanoparticle research and nucleic acid delivery.</p> </div> <div class="tool-tabs" role="tablist" aria-label="Lab tools"> <button type="button" class="tool-tab active" role="tab" id="tab-tool-formulation" aria-selected="true" aria-controls="tool-formulation" tabindex="0" data-target="tool-formulation"><i class="ti ti-calculator" aria-hidden="true"></i> LNP Formulation Calculator</button> <button type="button" class="tool-tab" role="tab" id="tab-tool-inventory" aria-selected="false" aria-controls="tool-inventory" tabindex="-1" data-target="tool-inventory"><i class="ti ti-package" aria-hidden="true"></i> Lab Inventory</button> <button type="button" class="tool-tab" role="tab" id="tab-tool-dataviz" aria-selected="false" aria-controls="tool-dataviz" tabindex="-1" data-target="tool-dataviz"><i class="ti ti-chart-bar" aria-hidden="true"></i> Data Visualization</button> </div> <div class="tool-card" id="tool-formulation" role="tabpanel" aria-labelledby="tab-tool-formulation"> <div class="tool-card-header"> <i aria-hidden="true" class="ti ti-calculator"></i> <div> <h3>LNP Formulation Calculator</h3> <p>Calculate molar ratios, component masses, and formulation parameters for lipid nanoparticle preparation.</p> </div> <a href="https://huggingface.co/spaces/YUEXU95/formulation" target="_blank" rel="noopener">Open in full <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a> </div> <iframe class="tool-embed" src="https://yuexu95-formulation.hf.space/?__theme=dark" title="LNP Formulation Calculator" allow="accelerometer; camera; microphone"></iframe> </div> <div class="tool-card" id="tool-inventory" role="tabpanel" aria-labelledby="tab-tool-inventory" hidden=""> <div class="tool-card-header"> <i aria-hidden="true" class="ti ti-package"></i> <div> <h3>Lab Inventory</h3> <p>Track reagents, lipids, and supplies stocked in the Xu Lab.</p> </div> <a href="https://lab-inventory-2s9.pages.dev/" target="_blank" rel="noopener">Open in full <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a> </div> <iframe class="tool-embed" src="https://lab-inventory-2s9.pages.dev/" title="Lab Inventory" loading="lazy"></iframe> </div> <div class="tool-card" id="tool-dataviz" role="tabpanel" aria-labelledby="tab-tool-dataviz" hidden=""> <div class="tool-card-header"> <i aria-hidden="true" class="ti ti-chart-bar"></i> <div> <h3>Data Visualization</h3> <p>Explore and visualize Xu Lab experimental data.</p> </div> <a href="https://datavisualization.cpuxuyue.workers.dev/" target="_blank" rel="noopener">Open in full <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a> </div> <iframe class="tool-embed" src="https://datavisualization.cpuxuyue.workers.dev/" title="Data Visualization" loading="lazy"></iframe> </div> <script>
-  (function () {
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tool-tab'));
-    function select(tab, focus) {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.classList.toggle('active', on);
-        t.setAttribute('aria-selected', on);
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.dataset.target).hidden = !on;
-      });
-      if (focus) tab.focus();
-    }
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener('click', function () { select(tab, false); });
-      // WAI-ARIA tabs pattern: arrows move between tabs, Home/End jump to ends
-      tab.addEventListener('keydown', function (e) {
-        var next = null;
-        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
-        else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
-        else if (e.key === 'Home') next = tabs[0];
-        else if (e.key === 'End') next = tabs[tabs.length - 1];
-        if (next) { e.preventDefault(); select(next, true); }
-      });
-    });
-  })();
-
-</script> </article> </div> </div> <footer class="labfoot" role="contentinfo"> <p>Children's Mercy Research Institute, 2401 Gillham Rd, Kansas City, MO 64108 · <a href="mailto:yxu@cmh.edu">yxu@cmh.edu</a></p> <p class="labfoot-date">Last updated December 2026</p> </footer> <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> <script src="/assets/js/bootstrap.bundle.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?a0db7e5d5c70cc3252b3138b0c91dcaf" type="text/javascript"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script> <script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script> <script defer src="/assets/js/common.js?e0514a05c5c95ac1a93a8dfd5249b92e"></script> <script defer src="/assets/js/copy_code.js?c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/js/mathjax-setup.js?a5bb4e6a542c546dd929b24b8b236dfd"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script> <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script> <script>
+</style> <div class="resource-header"> <h2>Tools &amp; Resources</h2> <p>Interactive tools developed by the Xu Lab to support lipid nanoparticle research and nucleic acid delivery.</p> </div> <div class="tool-card" id="tool-lab"> <div class="tool-card-header"> <i aria-hidden="true" class="ti ti-package"></i> <div> <h3>Lab Inventory &amp; Tools</h3> <p>Reagents, cell lines and kits stocked in the Xu Lab, plus the LNP formulation calculator and the Prism template picker, all in one site.</p> </div> <a href="https://lab-inventory-2s9.pages.dev/" target="_blank" rel="noopener">Open in full <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a> </div> <iframe class="tool-embed" src="https://lab-inventory-2s9.pages.dev/" title="Lab Inventory &amp; Tools"></iframe> </div> </article> </div> </div> <footer class="labfoot" role="contentinfo"> <p>Children's Mercy Research Institute, 2401 Gillham Rd, Kansas City, MO 64108 · <a href="mailto:yxu@cmh.edu">yxu@cmh.edu</a></p> <p class="labfoot-date">Last updated December 2026</p> </footer> <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> <script src="/assets/js/bootstrap.bundle.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?a0db7e5d5c70cc3252b3138b0c91dcaf" type="text/javascript"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script> <script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script> <script defer src="/assets/js/common.js?e0514a05c5c95ac1a93a8dfd5249b92e"></script> <script defer src="/assets/js/copy_code.js?c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/js/mathjax-setup.js?a5bb4e6a542c546dd929b24b8b236dfd"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script> <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script> <script>
     addBackToTop();
   </script> </body> </html>
